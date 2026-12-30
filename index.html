@@ -542,6 +542,18 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
             body{padding:0}
             .app-shell{height:100dvh;width:100%;max-height:none;border-radius:0}
         }
+        .results-grid > div { min-width:0; padding-inline:4px; }
+        .results-grid .font-mono-num {font-size:clamp(12px,3.65vw,15px);overflow-wrap:anywhere}
+        #res-conc,#cal-eq-text {white-space:normal;overflow:visible;text-overflow:clip}
+        #cal-eq-text {text-align:right;overflow-wrap:anywhere}
+        #cal-range-badge {text-align:right}
+        .readouts > div {flex-wrap:wrap;justify-content:space-between;gap:4px 8px}
+        .readouts > div > span {margin-left:0!important;white-space:nowrap}
+        @media(max-width:375px) {
+            .results-grid {gap:5px}
+            .readouts {padding-inline:7px;font-size:10px}
+            #swv-params-text {font-size:10px}
+        }
     </style>
 </head>
 <body>
@@ -551,7 +563,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
     <div class="flex items-center flex-wrap gap-1.5">
         <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">View:</span>
         <div class="inline-flex p-0.5 rounded-lg bg-slate-200/80 dark:bg-slate-800">
-            <button id="btn-view-tested" onclick="setViewMode('tested')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-white">Tested (6.45 µA)</button>
+            <button id="btn-view-tested" onclick="setViewMode('tested')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-white">Tested (6.450 µA)</button>
             <button id="btn-view-blank" onclick="setViewMode('blank')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-700">Blank (No Curve)</button>
         </div>
         <select id="desktop-ratio-select" onchange="onRatioPresetChange(this.value)" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 border border-slate-300 text-slate-800 outline-none cursor-pointer">
@@ -695,7 +707,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                             <span id="active-target-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-accent-soft text-accent">Riboflavin</span>
                         </div>
                         <p id="swv-params-text" class="text-[10.5px] font-mono-num mt-0.5 leading-snug" style="color: var(--text-muted);">
-                            0.10 to 0.40 V · Step 2 mV · 25 mV · 25 Hz
+                            0.100 to 0.400 V · Step 2.000 mV · 25.000 mV · 25.000 Hz
                         </p>
                     </div>
 
@@ -728,33 +740,33 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                     <div class="grid grid-cols-3 gap-2">
                         <div>
                             <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Init E (V)</label>
-                            <input id="swv-in-startV" type="number" step="0.05" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <input id="swv-in-startV" type="number" step="0.001" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Final E (V)</label>
-                            <input id="swv-in-endV" type="number" step="0.05" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <input id="swv-in-endV" type="number" step="0.001" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Incr E (mV)</label>
-                            <input id="swv-in-stepMv" type="number" step="1" min="1" max="50" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <input id="swv-in-stepMv" type="number" step="0.001" min="1" max="50" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Amplitude (mV)</label>
-                            <input id="swv-in-ampMv" type="number" step="5" min="5" max="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <input id="swv-in-ampMv" type="number" step="0.001" min="5" max="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Frequency (Hz)</label>
-                            <input id="swv-in-freqHz" type="number" step="1" min="1" max="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <input id="swv-in-freqHz" type="number" step="0.001" min="1" max="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Quiet Time (s)</label>
-                            <input id="swv-in-quietS" type="number" step="1" min="0" max="60" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <input id="swv-in-quietS" type="number" step="0.001" min="0" max="60" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                         </div>
                     </div>
 
                     <div id="swv-custom-peake-wrap" class="hidden">
                         <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Custom Peak E (V)</label>
-                        <input id="swv-in-peakE" type="number" step="0.005" class="lab-input font-mono-num w-full px-2.5 py-1.5 text-[12px] font-semibold">
+                        <input id="swv-in-peakE" type="number" step="0.001" class="lab-input font-mono-num w-full px-2.5 py-1.5 text-[12px] font-semibold">
                     </div>
 
                     <div class="flex items-center justify-end space-x-2 pt-1">
@@ -764,10 +776,10 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                 </div>
 
                 <!-- Live Readout + Baseline Toggle Strip -->
-                <div class="subtle-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                <div class="readouts subtle-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 text-[11px]">
                     <div class="flex items-center space-x-3 font-mono-num">
                         <span style="color: var(--text-muted);">E: <strong id="live-e" style="color: var(--text-primary);">0.400</strong> V</span>
-                        <span style="color: var(--text-muted);">I: <strong id="live-i" style="color: var(--text-primary);">0.82</strong> µA</span>
+                        <span style="color: var(--text-muted);">I: <strong id="live-i" style="color: var(--text-primary);">0.820</strong> µA</span>
                     </div>
                     <label class="flex items-center space-x-1.5 cursor-pointer select-none shrink-0">
                         <span class="text-[10.5px] font-semibold" style="color: var(--text-secondary);">Baseline</span>
@@ -800,7 +812,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
             </div>
 
             <!-- 4. Result Metric KPI Cards -->
-            <div class="grid grid-cols-3 gap-2.5 shrink-0">
+            <div class="results-grid grid grid-cols-3 gap-2.5 shrink-0">
                 <div class="lab-card p-3 text-center border-t-2" style="border-top-color: var(--accent);">
                     <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">PEAK E (EP)</div>
                     <div class="mt-1 font-mono-num text-[15px] font-bold" style="color: var(--text-primary);">
@@ -810,12 +822,12 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                 <div class="lab-card p-3 text-center border-t-2" style="border-top-color: var(--accent-2);">
                     <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">PEAK I (IP)</div>
                     <div class="mt-1 font-mono-num text-[15px] font-bold" style="color: var(--text-primary);">
-                        <span id="res-ip">6.45</span><span class="text-[10.5px] font-normal ml-0.5" style="color: var(--text-muted);">µA</span>
+                        <span id="res-ip">6.450</span><span class="text-[10.5px] font-normal ml-0.5" style="color: var(--text-muted);">µA</span>
                     </div>
                 </div>
                 <div class="lab-card p-3 text-center border-t-2 bg-accent-soft" style="border-top-color: var(--accent); border-color: var(--accent-border);">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-accent">CONC. (C)</div>
-                    <div id="res-conc" class="mt-1 font-mono-num text-[14.5px] font-bold text-accent truncate">5.89 µM</div>
+                    <div id="res-conc" class="mt-1 font-mono-num text-[14.5px] font-bold text-accent truncate">5.890 µM</div>
                     <div id="res-range-badge" class="hidden mt-0.5 text-[9.5px] font-bold text-amber-600 dark:text-amber-400"></div>
                 </div>
             </div>
@@ -838,7 +850,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
             <div class="lab-card p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-[13px] font-bold" style="color: var(--text-primary);">Detection Range & Unit</h3>
-                    <span id="cal-range-badge" class="font-mono-num text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-accent-soft text-accent">Linear Range: 0.1 – 100 µM</span>
+                    <span id="cal-range-badge" class="font-mono-num text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-accent-soft text-accent">Linear Range: 0.100 – 100.000 µM</span>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <div>
@@ -868,7 +880,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                         <h2 class="text-[14px] font-bold" style="color: var(--text-primary);">Calibration Curve</h2>
                         <p id="cal-axis-subtitle" class="text-[11px]" style="color: var(--text-muted);">Ip (µA) vs. log₁₀(C / µM)</p>
                     </div>
-                    <span id="cal-r2-badge" class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-lg bg-accent-soft text-accent">R² = 0.9984</span>
+                    <span id="cal-r2-badge" class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-lg bg-accent-soft text-accent">R² = 0.998</span>
                 </div>
 
                 <div class="relative w-full h-[215px] rounded-xl overflow-hidden border" style="background-color: var(--plot-bg); border-color: var(--card-border);">
@@ -877,7 +889,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
 
                 <div class="subtle-box rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
                     <span class="font-medium shrink-0" style="color: var(--text-muted);">Equation</span>
-                    <span id="cal-eq-text" class="font-mono-num font-bold text-accent truncate">Ip = 3.20 · log₁₀(C) + 3.99</span>
+                    <span id="cal-eq-text" class="font-mono-num font-bold text-accent truncate">Ip = 3.200 · log₁₀(C) + 3.986</span>
                 </div>
             </div>
 
@@ -900,17 +912,17 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label id="cal-k-label" class="text-[11.5px] font-medium" style="color: var(--text-secondary);">Slope k (µA / decade)</label>
-                            <input id="cal-k-num" type="number" step="0.01" oninput="updateCalParam('k', this.value)" class="lab-input font-mono-num w-24 text-right px-2 py-1 text-[12px] font-semibold">
+                            <input id="cal-k-num" type="number" step="0.001" oninput="updateCalParam('k', this.value)" class="lab-input font-mono-num w-24 text-right px-2 py-1 text-[12px] font-semibold">
                         </div>
-                        <input id="cal-k-slider" type="range" step="0.05" min="0.05" max="10" oninput="updateCalParam('k', this.value)" class="w-full">
+                        <input id="cal-k-slider" type="range" step="0.001" min="0.05" max="10" oninput="updateCalParam('k', this.value)" class="w-full">
                     </div>
 
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label class="text-[11.5px] font-medium" style="color: var(--text-secondary);">Intercept b (µA)</label>
-                            <input id="cal-b-num" type="number" step="0.01" oninput="updateCalParam('b', this.value)" class="lab-input font-mono-num w-24 text-right px-2 py-1 text-[12px] font-semibold">
+                            <input id="cal-b-num" type="number" step="0.001" oninput="updateCalParam('b', this.value)" class="lab-input font-mono-num w-24 text-right px-2 py-1 text-[12px] font-semibold">
                         </div>
-                        <input id="cal-b-slider" type="range" step="0.05" min="-5" max="10" oninput="updateCalParam('b', this.value)" class="w-full">
+                        <input id="cal-b-slider" type="range" step="0.001" min="-5" max="10" oninput="updateCalParam('b', this.value)" class="w-full">
                     </div>
                 </div>
 
@@ -919,7 +931,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                     <label class="block text-[11px] font-semibold" style="color: var(--text-secondary);">
                         Custom Expression: <span class="font-mono-num text-accent">Ip = f(C)</span>
                     </label>
-                    <input id="cal-custom-expr" type="text" placeholder="e.g. 3.20 * log10(C) + 3.986" oninput="onCustomFormulaInput(this.value)" class="lab-input font-mono-num w-full px-3 py-2 text-[12px] font-semibold">
+                    <input id="cal-custom-expr" type="text" placeholder="e.g. 3.200 * log10(C) + 3.986" oninput="onCustomFormulaInput(this.value)" class="lab-input font-mono-num w-full px-3 py-2 text-[12px] font-semibold">
                     <div id="cal-formula-status" class="text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400">
                         Supports: +, -, *, /, ^, log10(C), ln(C), sqrt(C), exp(C), abs(C)
                     </div>
@@ -1047,7 +1059,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                     <span id="modal-view-badge" class="text-[10.5px] font-bold text-accent">Tested</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl" style="background-color: var(--card-bg); border: 1px solid var(--card-border);">
-                    <button id="modal-btn-tested" onclick="setViewMode('tested')" class="btn-press py-1.5 rounded-lg text-[11.5px] font-bold text-white bg-accent">Tested (6.45 µA)</button>
+                    <button id="modal-btn-tested" onclick="setViewMode('tested')" class="btn-press py-1.5 rounded-lg text-[11.5px] font-bold text-white bg-accent">Tested (6.450 µA)</button>
                     <button id="modal-btn-blank" onclick="setViewMode('blank')" class="btn-press py-1.5 rounded-lg text-[11.5px] font-semibold" style="color: var(--text-secondary);">Blank (No Curve)</button>
                 </div>
                 <label class="flex items-center justify-between gap-2 pt-0.5 cursor-pointer">
@@ -1066,11 +1078,11 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                 <div class="grid grid-cols-3 gap-2">
                     <div>
                         <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Peak Ip (µA)</label>
-                        <input id="override-ip" type="number" step="0.01" min="0.05" value="6.45" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        <input id="override-ip" type="number" step="0.001" min="0.05" value="6.450" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                     </div>
                     <div>
                         <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Conc. (<span id="modal-unit-label">µM</span>)</label>
-                        <input id="override-conc" type="number" step="0.01" min="0.001" value="5.89" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        <input id="override-conc" type="number" step="0.001" min="0.001" value="5.890" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
                     </div>
                     <div>
                         <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Peak Ep (V)</label>
@@ -1138,7 +1150,7 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
             <!-- Footer Actions -->
             <div class="flex items-center justify-between gap-2 pt-0.5">
                 <button onclick="resetToDefaultDemo()" class="btn-press px-3 py-2.5 rounded-xl text-[11.5px] font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/25">
-                    Reset to Default (6.45 µA / 5.89 µM)
+                    Reset to Default (6.450 µA / 5.890 µM)
                 </button>
                 <button onclick="closeSettingsModal()" class="btn-press px-4 py-2.5 rounded-xl text-[12.5px] font-bold subtle-box" style="color: var(--text-primary);">
                     Done
@@ -1243,11 +1255,11 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                     </div>
                     <div>
                         <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Range Min</label>
-                        <input id="custom-rmin" type="number" step="any" value="0.1" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                        <input id="custom-rmin" type="number" step="any" value="0.100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
                     </div>
                     <div>
                         <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Range Max</label>
-                        <input id="custom-rmax" type="number" step="any" value="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                        <input id="custom-rmax" type="number" step="any" value="100.000" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
                     </div>
                 </div>
 
@@ -1261,11 +1273,11 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
                     </div>
                     <div>
                         <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Slope k</label>
-                        <input id="custom-k" type="number" step="0.05" value="2.50" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                        <input id="custom-k" type="number" step="0.001" value="2.500" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
                     </div>
                     <div>
                         <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Intercept b</label>
-                        <input id="custom-b" type="number" step="0.05" value="3.00" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                        <input id="custom-b" type="number" step="0.001" value="3.000" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
                     </div>
                 </div>
 
@@ -1290,8 +1302,8 @@ input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14
 
 <script>
 // ================= USER CONFIGURATION =================
-// Default target: Riboflavin (Vitamin B2), Ip = 6.45 µA, Conc = 5.89 µM, Ep = +0.254 V
-// Calibration: Ip = 3.20 * log10(C) + 3.986  ->  at C = 5.89 µM, Ip = 6.450 µA
+// Default target: Riboflavin (Vitamin B2), Ip = 6.450 µA, Conc = 5.890 µM, Ep = +0.254 V
+// Calibration: Ip = 3.200 * log10(C) + 3.986  ->  at C = 5.890 µM, Ip = 6.450 µA
 const USER_CONFIG = {
     configVersion: '2026.2',
     defaultTargetId: 'RF',
@@ -1320,7 +1332,7 @@ const USER_CONFIG = {
                 mode: 'log-linear',
                 k: 3.20,
                 b: 3.986,
-                customExpr: '3.20 * log10(C) + 3.986',
+                customExpr: '3.200 * log10(C) + 3.986',
                 r2: 0.9984,
                 stdPoints: [
                     { c: 0.1, ip: 0.79, err: 0.10 },
@@ -1360,7 +1372,7 @@ const USER_CONFIG = {
                 mode: 'log-linear',
                 k: 3.20,
                 b: 3.986,
-                customExpr: '3.20 * log10(C) + 3.986',
+                customExpr: '3.200 * log10(C) + 3.986',
                 r2: 0.9976,
                 stdPoints: [
                     { c: 0.1, ip: 0.78, err: 0.10 },
@@ -1400,7 +1412,7 @@ const USER_CONFIG = {
                 mode: 'log-linear',
                 k: 3.20,
                 b: 3.986,
-                customExpr: '3.20 * log10(C) + 3.986',
+                customExpr: '3.200 * log10(C) + 3.986',
                 r2: 0.9968,
                 stdPoints: [
                     { c: 0.1, ip: 0.80, err: 0.10 },
@@ -1499,19 +1511,44 @@ const USER_CONFIG = {
         return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
-    function formatEp(val) {
-        const num = Number(val);
-        if (!Number.isFinite(num)) return '--';
-        return (num >= 0 ? '+' : '') + num.toFixed(3);
+    // Round only for display. Do not convert a small nonzero result into zero.
+    const threePlaces = new Intl.NumberFormat('en-US', {
+        useGrouping: false, minimumFractionDigits: 3, maximumFractionDigits: 3
+    });
+    function fmt(value) {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return '--';
+        return n !== 0 && Math.abs(n) < 0.0005 ? n.toExponential(3) : threePlaces.format(n || 0);
     }
+    function formatEp(value) {
+        return (Number(value) >= 0 ? '+' : '') + fmt(value);
+    }
+    function formatConcNumber(value) { return fmt(value); }
 
-    function formatConcNumber(c) {
-        if (!Number.isFinite(c) || c <= 0) return '0.00';
-        if (c < 0.01) return c.toExponential(2);
-        if (c < 10) return c.toFixed(2);
-        if (c < 100) return c.toFixed(2);
-        return c.toFixed(1);
+    // Preserve the exact entered value across focus changes and unchanged inputs.
+    const rawInputs = new WeakMap();
+    function showNumber(field, value) {
+        if (!Number.isFinite(value)) return;
+        field.value = fmt(value);
+        rawInputs.set(field, { text: field.value, value });
     }
+    function readNumber(id) {
+        const field = document.getElementById(id);
+        const raw = rawInputs.get(field);
+        return raw && field.value === raw.text ? raw.value : field.valueAsNumber;
+    }
+    document.addEventListener('input', event => rawInputs.delete(event.target), true);
+    document.addEventListener('focusout', ({ target }) => {
+        if (!target.matches('input[type=number]') || target.id.startsWith('export-')) return;
+        if (target.matches('#cal-range-min, #cal-range-max, #cal-k-num, #cal-b-num')) {
+            const t = TARGETS[state.activeTargetId];
+            const values = { 'cal-range-min': t.rangeMin, 'cal-range-max': t.rangeMax,
+                'cal-k-num': t.calibration.k, 'cal-b-num': t.calibration.b };
+            showNumber(target, values[target.id]);
+        } else if (!rawInputs.has(target)) {
+            showNumber(target, target.valueAsNumber);
+        }
+    });
 
     function showToast(msg) {
         const el = document.getElementById('toast');
@@ -1735,9 +1772,9 @@ const USER_CONFIG = {
         const t = TARGETS[state.activeTargetId];
         document.getElementById('modal-target-label').textContent = t.name;
         document.getElementById('modal-unit-label').textContent = t.unit;
-        document.getElementById('override-ip').value = state.override.ip.toFixed(2);
-        document.getElementById('override-conc').value = state.override.conc.toFixed(2);
-        document.getElementById('override-ep').value = state.override.ep.toFixed(3);
+        showNumber(document.getElementById('override-ip'), state.override.ip);
+        showNumber(document.getElementById('override-conc'), state.override.conc);
+        showNumber(document.getElementById('override-ep'), state.override.ep);
         document.getElementById('set-lock-exact').checked = state.override.lockExact;
         document.getElementById('set-blank-watermark').checked = state.showBlankWatermark;
         document.getElementById('modal-ratio-select').value = state.exportRes.preset || '1080x2460';
@@ -1753,9 +1790,9 @@ const USER_CONFIG = {
     }
 
     function applySimulationOverride() {
-        const ip = parseFloat(document.getElementById('override-ip').value);
-        const conc = parseFloat(document.getElementById('override-conc').value);
-        const ep = parseFloat(document.getElementById('override-ep').value);
+        const ip = readNumber('override-ip');
+        const conc = readNumber('override-conc');
+        const ep = readNumber('override-ep');
         const lockExact = document.getElementById('set-lock-exact').checked;
 
         if (!Number.isFinite(ip) || ip <= 0 || !Number.isFinite(conc) || conc <= 0 || !Number.isFinite(ep)) {
@@ -1771,8 +1808,8 @@ const USER_CONFIG = {
 
         // Ensure peakE lies within current scan window
         if (ep < t.swv.startV + 0.02 || ep > t.swv.endV - 0.02) {
-            t.swv.startV = Number((ep - 0.15).toFixed(2));
-            t.swv.endV = Number((ep + 0.15).toFixed(2));
+            t.swv.startV = Number((ep - 0.15).toFixed(3));
+            t.swv.endV = Number((ep + 0.15).toFixed(3));
             updateSwvParamsUI();
         }
 
@@ -1781,7 +1818,7 @@ const USER_CONFIG = {
         if (state.viewMode === 'blank') setViewMode('tested');
         else renderCompletedScanInstant();
         if (state.activeTab === 'calibrate') renderCalChart();
-        showToast(`Updated: Ip ${ip.toFixed(2)} µA · ${conc.toFixed(2)} ${t.unit}`);
+        showToast(`Updated: Ip ${fmt(ip)} µA · ${fmt(conc)} ${t.unit}`);
     }
 
     function resetToDefaultDemo() {
@@ -1797,7 +1834,7 @@ const USER_CONFIG = {
         selectTarget(state.activeTargetId, true);
         persistState();
         closeSettingsModal();
-        showToast('Reset to default (6.45 µA / 5.89 µM)');
+        showToast('Reset to default (6.450 µA / 5.890 µM)');
     }
 
     /**
@@ -1843,16 +1880,16 @@ const USER_CONFIG = {
         const t = TARGETS[state.activeTargetId];
         const s = t.swv;
         document.getElementById('swv-params-text').textContent =
-            `${s.startV.toFixed(2)} to ${s.endV.toFixed(2)} V · Step ${s.stepMv} mV · ${s.ampMv} mV · ${s.freqHz} Hz`;
+            `${fmt(s.startV)} to ${fmt(s.endV)} V · Step ${fmt(s.stepMv)} mV · ${fmt(s.ampMv)} mV · ${fmt(s.freqHz)} Hz`;
 
         document.getElementById('swv-in-probe').value = s.probe || 'Fc';
-        document.getElementById('swv-in-startV').value = s.startV;
-        document.getElementById('swv-in-endV').value = s.endV;
-        document.getElementById('swv-in-stepMv').value = s.stepMv;
-        document.getElementById('swv-in-ampMv').value = s.ampMv;
-        document.getElementById('swv-in-freqHz').value = s.freqHz;
-        document.getElementById('swv-in-quietS').value = s.quietS;
-        document.getElementById('swv-in-peakE').value = s.peakE;
+        showNumber(document.getElementById('swv-in-startV'), s.startV);
+        showNumber(document.getElementById('swv-in-endV'), s.endV);
+        showNumber(document.getElementById('swv-in-stepMv'), s.stepMv);
+        showNumber(document.getElementById('swv-in-ampMv'), s.ampMv);
+        showNumber(document.getElementById('swv-in-freqHz'), s.freqHz);
+        showNumber(document.getElementById('swv-in-quietS'), s.quietS);
+        showNumber(document.getElementById('swv-in-peakE'), s.peakE);
         document.getElementById('swv-custom-peake-wrap').classList.toggle('hidden', s.probe !== 'Custom');
     }
 
@@ -1898,14 +1935,14 @@ const USER_CONFIG = {
     function onProbeSelectChange(probe) {
         const customWrap = document.getElementById('swv-custom-peake-wrap');
         if (probe === 'Fc') {
-            document.getElementById('swv-in-startV').value = 0.10;
-            document.getElementById('swv-in-endV').value = 0.40;
-            document.getElementById('swv-in-peakE').value = 0.254;
+            showNumber(document.getElementById('swv-in-startV'), 0.10);
+            showNumber(document.getElementById('swv-in-endV'), 0.40);
+            showNumber(document.getElementById('swv-in-peakE'), 0.254);
             customWrap.classList.add('hidden');
         } else if (probe === 'MB') {
-            document.getElementById('swv-in-startV').value = -0.50;
-            document.getElementById('swv-in-endV').value = -0.10;
-            document.getElementById('swv-in-peakE').value = -0.260;
+            showNumber(document.getElementById('swv-in-startV'), -0.50);
+            showNumber(document.getElementById('swv-in-endV'), -0.10);
+            showNumber(document.getElementById('swv-in-peakE'), -0.260);
             customWrap.classList.add('hidden');
         } else {
             customWrap.classList.remove('hidden');
@@ -1915,16 +1952,20 @@ const USER_CONFIG = {
     function applySwvParams() {
         const t = TARGETS[state.activeTargetId];
         const probe = document.getElementById('swv-in-probe').value;
-        let startV = parseFloat(document.getElementById('swv-in-startV').value);
-        let endV = parseFloat(document.getElementById('swv-in-endV').value);
-        const stepMv = Math.max(1, parseInt(document.getElementById('swv-in-stepMv').value, 10) || 2);
-        const ampMv = Math.max(5, parseInt(document.getElementById('swv-in-ampMv').value, 10) || 25);
-        const freqHz = Math.max(1, parseInt(document.getElementById('swv-in-freqHz').value, 10) || 25);
-        const quietS = Math.max(0, parseInt(document.getElementById('swv-in-quietS').value, 10) || 2);
-        let peakE = parseFloat(document.getElementById('swv-in-peakE').value);
+        let startV = readNumber('swv-in-startV');
+        let endV = readNumber('swv-in-endV');
+        const stepMv = Math.max(1, readNumber('swv-in-stepMv'));
+        const ampMv = Math.max(5, readNumber('swv-in-ampMv'));
+        const freqHz = Math.max(1, readNumber('swv-in-freqHz'));
+        const quietS = Math.max(0, readNumber('swv-in-quietS'));
+        let peakE = readNumber('swv-in-peakE');
 
+        if (![stepMv, ampMv, freqHz, quietS].every(Number.isFinite)) {
+            showToast('Enter valid SWV parameters');
+            return;
+        }
         if (!Number.isFinite(startV) || !Number.isFinite(endV) || Math.abs(endV - startV) < 0.05) {
-            showToast('Invalid potential window (min span 0.05 V)');
+            showToast('Invalid potential window (min span 0.050 V)');
             return;
         }
         if (startV > endV) [startV, endV] = [endV, startV];
@@ -1961,7 +2002,7 @@ const USER_CONFIG = {
         if (state.viewMode === 'tested' && state.scanData.length > 0) {
             const baseOn = document.getElementById('toggle-baseline').checked;
             const last = state.scanData[state.scanData.length - 1];
-            document.getElementById('live-i').textContent = (baseOn ? last.corrI : last.rawI).toFixed(2);
+            document.getElementById('live-i').textContent = fmt(baseOn ? last.corrI : last.rawI);
         }
         renderSwvChart();
     }
@@ -2051,15 +2092,18 @@ const USER_CONFIG = {
     function updateMeasurementKPIs(m) {
         const t = TARGETS[state.activeTargetId];
         document.getElementById('res-ep').textContent = formatEp(m.ep);
-        document.getElementById('res-ip').textContent = m.ip.toFixed(2);
+        document.getElementById('res-ip').textContent = fmt(m.ip);
         document.getElementById('res-conc').textContent = `${m.concValue} ${m.unit}`;
 
+        for (const id of ['btn-view-tested', 'modal-btn-tested']) {
+            document.getElementById(id).textContent = `Tested (${fmt(m.ip)} µA)`;
+        }
         const badge = document.getElementById('res-range-badge');
         if (m.concNum < t.rangeMin) {
-            badge.textContent = `< LOD (${t.rangeMin} ${t.unit})`;
+            badge.textContent = `< LOD (${fmt(t.rangeMin)} ${t.unit})`;
             badge.classList.remove('hidden');
         } else if (m.concNum > t.rangeMax) {
-            badge.textContent = `> Max (${t.rangeMax} ${t.unit})`;
+            badge.textContent = `> Max (${fmt(t.rangeMax)} ${t.unit})`;
             badge.classList.remove('hidden');
         } else {
             badge.classList.add('hidden');
@@ -2074,8 +2118,8 @@ const USER_CONFIG = {
 
         const baseOn = document.getElementById('toggle-baseline').checked;
         const last = pts[pts.length - 1];
-        document.getElementById('live-e').textContent = last.e.toFixed(3);
-        document.getElementById('live-i').textContent = (baseOn ? last.corrI : last.rawI).toFixed(2);
+        document.getElementById('live-e').textContent = fmt(last.e);
+        document.getElementById('live-i').textContent = fmt(baseOn ? last.corrI : last.rawI);
 
         updateMeasurementKPIs(measurement);
         renderSwvChart();
@@ -2140,8 +2184,8 @@ const USER_CONFIG = {
             const cur = state.scanData[state.scanData.length - 1];
             const baseOn = document.getElementById('toggle-baseline').checked;
             if (cur) {
-                document.getElementById('live-e').textContent = cur.e.toFixed(3);
-                document.getElementById('live-i').textContent = (baseOn ? cur.corrI : cur.rawI).toFixed(2);
+                document.getElementById('live-e').textContent = fmt(cur.e);
+                document.getElementById('live-i').textContent = fmt(baseOn ? cur.corrI : cur.rawI);
             }
             renderSwvChart();
 
@@ -2179,7 +2223,7 @@ const USER_CONFIG = {
         const gridColor = getCSSVar('--plot-grid');
         const mutedColor = getCSSVar('--text-muted');
         const cardBg = getCSSVar('--card-bg');
-        const pad = { top: 28, right: 16, bottom: 34, left: 40 };
+        const pad = { top: 28, right: 24, bottom: 34, left: 51 };
         const plotW = w - pad.left - pad.right;
         const plotH = h - pad.top - pad.bottom;
 
@@ -2213,7 +2257,7 @@ const USER_CONFIG = {
             ctx.stroke();
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
-            ctx.fillText(val.toFixed(1), pad.left - 6, y);
+            ctx.fillText(fmt(val), pad.left - 6, y, pad.left - 9);
         }
 
         for (let i = 0; i <= 4; i++) {
@@ -2225,7 +2269,7 @@ const USER_CONFIG = {
             ctx.stroke();
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            ctx.fillText(val.toFixed(2), x, pad.top + plotH + 5);
+            ctx.fillText(fmt(val), x, pad.top + plotH + 5, Math.min(plotW / 4 - 3, 2 * pad.right - 4));
         }
 
         // Axis Labels
@@ -2332,9 +2376,9 @@ const USER_CONFIG = {
             ctx.strokeStyle = t.theme.primary;
             ctx.stroke();
 
-            const label = `Ep ${formatEp(state.lastMeasurement.ep)}V · Ip ${state.lastMeasurement.ip.toFixed(2)}µA`;
+            const label = `Ep ${formatEp(state.lastMeasurement.ep)}V · Ip ${fmt(state.lastMeasurement.ip)}µA`;
             ctx.font = '700 9.5px "JetBrains Mono", monospace';
-            const tw = ctx.measureText(label).width;
+            const tw = Math.min(plotW - 16, ctx.measureText(label).width);
             const lx = Math.max(pad.left + 4, Math.min(pad.left + plotW - tw - 10, px - tw / 2));
             const ly = Math.max(pad.top - 4, py - 24);
 
@@ -2347,7 +2391,7 @@ const USER_CONFIG = {
             ctx.fillStyle = t.theme.primary;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'top';
-            ctx.fillText(label, lx, ly);
+            ctx.fillText(label, lx, ly, tw);
         }
     }
 
@@ -2448,9 +2492,9 @@ const USER_CONFIG = {
         const cal = t.calibration;
 
         document.getElementById('cal-unit-select').value = t.unit;
-        document.getElementById('cal-range-min').value = t.rangeMin;
-        document.getElementById('cal-range-max').value = t.rangeMax;
-        document.getElementById('cal-range-badge').textContent = `Linear Range: ${t.rangeMin} – ${t.rangeMax} ${t.unit}`;
+        if (document.activeElement?.id !== 'cal-range-min') showNumber(document.getElementById('cal-range-min'), t.rangeMin);
+        if (document.activeElement?.id !== 'cal-range-max') showNumber(document.getElementById('cal-range-max'), t.rangeMax);
+        document.getElementById('cal-range-badge').textContent = `Linear Range: ${fmt(t.rangeMin)} – ${fmt(t.rangeMax)} ${t.unit}`;
         document.getElementById('std-unit-header').textContent = t.unit;
         document.getElementById('std-col-unit').textContent = t.unit;
 
@@ -2476,19 +2520,19 @@ const USER_CONFIG = {
         document.getElementById('cal-axis-subtitle').textContent =
             cal.mode === 'linear' ? `Ip (µA) vs. C (${t.unit})` : `Ip (µA) vs. log₁₀(C / ${t.unit})`;
 
-        document.getElementById('cal-k-num').value = Number(cal.k).toFixed(2);
+        if (document.activeElement?.id !== 'cal-k-num') showNumber(document.getElementById('cal-k-num'), cal.k);
         document.getElementById('cal-k-slider').value = cal.k;
-        document.getElementById('cal-b-num').value = Number(cal.b).toFixed(3);
+        if (document.activeElement?.id !== 'cal-b-num') showNumber(document.getElementById('cal-b-num'), cal.b);
         document.getElementById('cal-b-slider').value = cal.b;
         document.getElementById('cal-custom-expr').value = cal.customExpr || '';
-        document.getElementById('cal-r2-badge').textContent = `R² = ${(cal.r2 || 0.998).toFixed(4)}`;
+        document.getElementById('cal-r2-badge').textContent = `R² = ${fmt(cal.r2 ?? 0.998)}`;
 
         if (cal.mode === 'log-linear') {
             const sign = cal.b >= 0 ? '+' : '-';
-            document.getElementById('cal-eq-text').textContent = `Ip = ${cal.k.toFixed(2)} · log₁₀(C) ${sign} ${Math.abs(cal.b).toFixed(2)}`;
+            document.getElementById('cal-eq-text').textContent = `Ip = ${fmt(cal.k)} · log₁₀(C) ${sign} ${fmt(Math.abs(cal.b))}`;
         } else if (cal.mode === 'linear') {
             const sign = cal.b >= 0 ? '+' : '-';
-            document.getElementById('cal-eq-text').textContent = `Ip = ${cal.k.toFixed(3)} · C ${sign} ${Math.abs(cal.b).toFixed(2)}`;
+            document.getElementById('cal-eq-text').textContent = `Ip = ${fmt(cal.k)} · C ${sign} ${fmt(Math.abs(cal.b))}`;
         } else {
             document.getElementById('cal-eq-text').textContent = `Ip = ${cal.customExpr}`;
         }
@@ -2499,8 +2543,8 @@ const USER_CONFIG = {
     function onRangeOrUnitChange() {
         const t = TARGETS[state.activeTargetId];
         const unit = document.getElementById('cal-unit-select').value;
-        const rMin = parseFloat(document.getElementById('cal-range-min').value);
-        const rMax = parseFloat(document.getElementById('cal-range-max').value);
+        const rMin = readNumber('cal-range-min');
+        const rMax = readNumber('cal-range-max');
         t.unit = unit;
         if (Number.isFinite(rMin) && rMin > 0) t.rangeMin = rMin;
         if (Number.isFinite(rMax) && rMax > t.rangeMin) t.rangeMax = rMax;
@@ -2525,13 +2569,6 @@ const USER_CONFIG = {
         if (!Number.isFinite(val)) return;
         const t = TARGETS[state.activeTargetId];
         t.calibration[key] = val;
-        if (key === 'k') {
-            document.getElementById('cal-k-num').value = val;
-            document.getElementById('cal-k-slider').value = val;
-        } else {
-            document.getElementById('cal-b-num').value = val;
-            document.getElementById('cal-b-slider').value = val;
-        }
         syncCalibrateUI();
         renderCalChart();
     }
@@ -2547,7 +2584,7 @@ const USER_CONFIG = {
             document.getElementById('cal-eq-text').textContent = `Ip = ${val}`;
             renderCalChart();
         } else {
-            status.textContent = 'Invalid expression (use C as variable, e.g. 3.2*log10(C)+3.99)';
+            status.textContent = 'Invalid expression (use C as variable, e.g. 3.200*log10(C)+3.990)';
             status.className = 'text-[10.5px] font-medium text-rose-500';
         }
     }
@@ -2565,8 +2602,8 @@ const USER_CONFIG = {
         const pts = t.calibration.stdPoints || [];
         wrap.innerHTML = pts.map((pt, idx) => `
             <div class="grid grid-cols-12 gap-1.5 items-center">
-                <input type="number" step="any" value="${pt.c}" onchange="updateStdPoint(${idx}, 'c', this.value)" class="col-span-5 lab-input font-mono-num px-2 py-1 text-[11.5px] font-semibold">
-                <input type="number" step="any" value="${pt.ip}" onchange="updateStdPoint(${idx}, 'ip', this.value)" class="col-span-5 lab-input font-mono-num px-2 py-1 text-[11.5px] font-semibold">
+                <input type="number" step="any" value="${fmt(pt.c)}" onchange="updateStdPoint(${idx}, 'c', this.value)" class="col-span-5 lab-input font-mono-num px-2 py-1 text-[11.5px] font-semibold">
+                <input type="number" step="any" value="${fmt(pt.ip)}" onchange="updateStdPoint(${idx}, 'ip', this.value)" class="col-span-5 lab-input font-mono-num px-2 py-1 text-[11.5px] font-semibold">
                 <button onclick="removeStdPoint(${idx})" class="col-span-2 btn-press py-1 rounded-lg text-[11px] font-bold text-rose-500 hover:bg-rose-500/10 text-center">×</button>
             </div>
         `).join('');
@@ -2585,7 +2622,7 @@ const USER_CONFIG = {
     function addStdPoint() {
         const pts = TARGETS[state.activeTargetId].calibration.stdPoints;
         const last = pts[pts.length - 1] || { c: 1, ip: 4 };
-        pts.push({ c: Number((last.c * 2).toFixed(2)), ip: Number((last.ip + 1).toFixed(2)), err: 0.15 });
+        pts.push({ c: last.c * 2, ip: last.ip + 1, err: 0.15 });
         renderStdPointsTable();
         renderCalChart();
     }
@@ -2633,15 +2670,15 @@ const USER_CONFIG = {
         }
         const r2 = ssTot > 0 ? Math.max(0, 1 - ssRes / ssTot) : 1;
 
-        cal.k = Number(k.toFixed(4));
-        cal.b = Number(b.toFixed(4));
-        cal.r2 = Number(r2.toFixed(4));
+        cal.k = k;
+        cal.b = b;
+        cal.r2 = r2;
         if (cal.mode === 'custom') cal.mode = 'log-linear';
 
         syncCalibrateUI();
         renderCalChart();
         persistState();
-        showToast(`Fitted: R² = ${cal.r2.toFixed(4)}`);
+        showToast(`Fitted: R² = ${fmt(cal.r2)}`);
     }
 
     function saveCalibrationChanges() {
@@ -2691,7 +2728,7 @@ const USER_CONFIG = {
         const useLinear = cal.mode === 'linear';
         const gridColor = getCSSVar('--plot-grid');
         const mutedColor = getCSSVar('--text-muted');
-        const pad = { top: 22, right: 16, bottom: 32, left: 40 };
+        const pad = { top: 22, right: 26, bottom: 32, left: 51 };
         const plotW = w - pad.left - pad.right;
         const plotH = h - pad.top - pad.bottom;
 
@@ -2731,7 +2768,7 @@ const USER_CONFIG = {
             ctx.stroke();
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
-            ctx.fillText(val.toFixed(1), pad.left - 6, y);
+            ctx.fillText(fmt(val), pad.left - 6, y, pad.left - 9);
         }
 
         for (let i = 0; i <= 4; i++) {
@@ -2743,7 +2780,7 @@ const USER_CONFIG = {
             ctx.stroke();
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            ctx.fillText(useLinear ? val.toFixed(0) : val.toFixed(1), x, pad.top + plotH + 5);
+            ctx.fillText(fmt(val), x, pad.top + plotH + 5, Math.min(plotW / 4 - 3, 2 * pad.right - 4));
         }
 
         ctx.font = '600 9.5px Inter, sans-serif';
@@ -2846,7 +2883,7 @@ const USER_CONFIG = {
         const m = state.lastMeasurement || {
             ep: state.override.ep,
             ip: state.override.ip,
-            concValue: state.override.conc.toFixed(2),
+            concValue: fmt(state.override.conc),
             unit: t.unit
         };
 
@@ -3088,22 +3125,22 @@ const USER_CONFIG = {
         ctx.textBaseline = 'top';
         ctx.fillText('SWV Voltammogram', padX + 36, curY + 38);
 
-        const pillX = padX + 412;
+        const pillX = padX + 56 + ctx.measureText('SWV Voltammogram').width;
         ctx.font = '700 25px Inter, sans-serif';
-        const pillW = Math.max(130, ctx.measureText(t.name).width + 38);
+        const pillW = Math.min(padX + cardW - 284 - pillX, Math.max(130, ctx.measureText(t.name).width + 38));
         roundRectPath(ctx, pillX, curY + 36, pillW, 44, 14);
         ctx.fillStyle = t.theme.soft;
         ctx.fill();
         ctx.fillStyle = t.theme.primary;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(t.name, pillX + pillW / 2, curY + 58);
+        ctx.fillText(t.name, pillX + pillW / 2, curY + 58, pillW - 26);
 
         ctx.fillStyle = C.textMut;
         ctx.font = '500 25px JetBrains Mono, monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillText(`${s.startV.toFixed(2)} to ${s.endV.toFixed(2)} V · Step ${s.stepMv} mV · ${s.ampMv} mV · ${s.freqHz} Hz`, padX + 36, curY + 94);
+        ctx.fillText(`${fmt(s.startV)} to ${fmt(s.endV)} V · Step ${fmt(s.stepMv)} mV · ${fmt(s.ampMv)} mV · ${fmt(s.freqHz)} Hz`, padX + 36, curY + 111, cardW - 72);
 
         const pBtnX = padX + cardW - 266, pBtnY = curY + 34, pBtnW = 232, pBtnH = 72;
         roundRectPath(ctx, pBtnX, pBtnY, pBtnW, pBtnH, 22);
@@ -3143,14 +3180,14 @@ const USER_CONFIG = {
         ctx.fillText('E: ', padX + 64, stripY + 42);
         ctx.fillStyle = C.textPri;
         ctx.font = '700 28px JetBrains Mono, monospace';
-        ctx.fillText(withCurve ? `${lastPt.e.toFixed(3)} V` : '-- V', padX + 106, stripY + 42);
+        ctx.fillText(withCurve ? `${fmt(lastPt.e)} V` : '-- V', padX + 106, stripY + 42);
 
         ctx.font = '500 28px JetBrains Mono, monospace';
         ctx.fillStyle = C.textMut;
         ctx.fillText('I: ', padX + 296, stripY + 42);
         ctx.fillStyle = C.textPri;
         ctx.font = '700 28px JetBrains Mono, monospace';
-        ctx.fillText(withCurve ? `${(baseOn ? lastPt.corrI : lastPt.rawI).toFixed(2)} µA` : '-- µA', padX + 338, stripY + 42);
+        ctx.fillText(withCurve ? `${fmt(baseOn ? lastPt.corrI : lastPt.rawI)} µA` : '-- µA', padX + 338, stripY + 42);
 
         ctx.fillStyle = C.textSec;
         ctx.font = '600 27px Inter, sans-serif';
@@ -3178,7 +3215,7 @@ const USER_CONFIG = {
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        const pPad = { top: 76, right: 42, bottom: 92, left: 102 };
+        const pPad = { top: 76, right: 60, bottom: 92, left: 132 };
         const pW = plotBoxW - pPad.left - pPad.right;
         const pH = plotBoxH - pPad.top - pPad.bottom;
         const pX0 = plotBoxX + pPad.left, pY0 = plotBoxY + pPad.top;
@@ -3206,14 +3243,14 @@ const USER_CONFIG = {
             const y = my(val);
             ctx.beginPath(); ctx.moveTo(pX0, y); ctx.lineTo(pX0 + pW, y); ctx.stroke();
             ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-            ctx.fillText(val.toFixed(1), pX0 - 16, y);
+            ctx.fillText(fmt(val), pX0 - 16, y, pPad.left - 22);
         }
         for (let i = 0; i <= 4; i++) {
             const val = xMin + (xMax - xMin) * (i / 4);
             const x = mx(val);
             ctx.beginPath(); ctx.moveTo(x, pY0); ctx.lineTo(x, pY0 + pH); ctx.stroke();
             ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-            ctx.fillText(val.toFixed(2), x, pY0 + pH + 14);
+            ctx.fillText(fmt(val), x, pY0 + pH + 14, pPad.right * 2 - 8);
         }
 
         ctx.fillStyle = C.textMut;
@@ -3286,7 +3323,7 @@ const USER_CONFIG = {
             ctx.strokeStyle = t.theme.primary;
             ctx.stroke();
 
-            const callout = `Ep ${formatEp(m.ep)}V · Ip ${m.ip.toFixed(2)}µA`;
+            const callout = `Ep ${formatEp(m.ep)}V · Ip ${fmt(m.ip)}µA`;
             ctx.font = '700 25px JetBrains Mono, monospace';
             const cw = ctx.measureText(callout).width;
             const lx = Math.max(pX0 + 10, Math.min(pX0 + pW - cw - 10, px - cw / 2));
@@ -3339,7 +3376,7 @@ const USER_CONFIG = {
         const kpiW = (cardW - gap * 2) / 3;
         const kpis = withCurve ? [
             { label: 'PEAK E (EP)', val: `${formatEp(m.ep)}`, unit: 'V', accent: false },
-            { label: 'PEAK I (IP)', val: `${m.ip.toFixed(2)}`, unit: 'µA', accent: false },
+            { label: 'PEAK I (IP)', val: `${fmt(m.ip)}`, unit: 'µA', accent: false },
             { label: 'CONC. (C)',   val: `${m.concValue} ${m.unit}`, unit: '', accent: true }
         ] : [
             { label: 'PEAK E (EP)', val: '--', unit: 'V', accent: false },
@@ -3372,18 +3409,18 @@ const USER_CONFIG = {
             ctx.fillStyle = k.accent ? t.theme.primary : C.textPri;
             ctx.font = '700 42px JetBrains Mono, monospace';
             if (k.unit) {
-                const vW = ctx.measureText(k.val).width;
+                const vW = Math.min(kpiW - 83, ctx.measureText(k.val).width);
                 ctx.font = '500 28px JetBrains Mono, monospace';
                 const uW = ctx.measureText(' ' + k.unit).width;
                 const startX = x + kpiW / 2 - (vW + uW) / 2;
                 ctx.textAlign = 'left';
                 ctx.font = '700 42px JetBrains Mono, monospace';
-                ctx.fillText(k.val, startX, kpiY + 136);
+                ctx.fillText(k.val, startX, kpiY + 136, vW);
                 ctx.fillStyle = C.textMut;
                 ctx.font = '500 28px JetBrains Mono, monospace';
                 ctx.fillText(' ' + k.unit, startX + vW, kpiY + 140);
             } else {
-                ctx.fillText(k.val, x + kpiW / 2, kpiY + 136);
+                ctx.fillText(k.val, x + kpiW / 2, kpiY + 136, kpiW - 22);
             }
         });
 
@@ -3437,7 +3474,7 @@ const USER_CONFIG = {
 
         const link = document.createElement('a');
         link.download = withCurve
-            ? `MIB-Monitor_Tested_${m.ip.toFixed(2)}uA_${m.concValue}uM_${W}x${H}.png`
+            ? `MIB-Monitor_Tested_${fmt(m.ip)}uA_${m.concValue}uM_${W}x${H}.png`
             : `MIB-Monitor_Blank_${W}x${H}.png`;
         link.href = canvas.toDataURL('image/png');
         document.body.appendChild(link);
@@ -3497,6 +3534,7 @@ const USER_CONFIG = {
             targetName: t.name,
             ep: m.ep,
             ip: m.ip,
+            concNum: m.concNum,
             concValue: m.concValue,
             unit: m.unit,
             timestamp: ts,
@@ -3541,10 +3579,10 @@ const USER_CONFIG = {
                     <div class="min-w-0 space-y-1">
                         <div class="flex items-center space-x-2">
                             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold" style="background:${soft}; color:${color};">${escapeText(rec.targetName)}</span>
-                            <span class="font-mono-num text-[13.5px] font-bold" style="color: var(--text-primary);">${rec.concValue} ${rec.unit}</span>
+                            <span class="font-mono-num text-[13.5px] font-bold" style="color: var(--text-primary);">${fmt(rec.concNum ?? rec.concValue)} ${rec.unit}</span>
                         </div>
                         <div class="font-mono-num text-[10.5px]" style="color: var(--text-muted);">
-                            Ep ${formatEp(rec.ep)} V · Ip ${Number(rec.ip).toFixed(2)} µA · ${escapeText(rec.device)} · Demo
+                            Ep ${formatEp(rec.ep)} V · Ip ${fmt(rec.ip)} µA · ${escapeText(rec.device)} · Demo
                         </div>
                         <div class="text-[10px]" style="color: var(--text-muted);">${rec.timestamp}</div>
                     </div>
@@ -3592,7 +3630,7 @@ const USER_CONFIG = {
         }
         const rows = [['Timestamp', 'Target', 'Peak_E_V', 'Peak_I_uA', 'Concentration', 'Unit', 'Device', 'Source']];
         state.history.forEach(r => {
-            rows.push([r.timestamp, r.targetName, Number(r.ep).toFixed(3), Number(r.ip).toFixed(2), r.concValue, r.unit, r.device, 'Simulation']);
+            rows.push([r.timestamp, r.targetName, fmt(r.ep), fmt(r.ip), fmt(r.concNum ?? r.concValue), r.unit, r.device, 'Simulation']);
         });
         const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3754,11 +3792,11 @@ const USER_CONFIG = {
         const name = document.getElementById('custom-name').value.trim();
         const fullName = document.getElementById('custom-fullname').value.trim() || name;
         const unit = document.getElementById('custom-unit').value;
-        const rangeMin = parseFloat(document.getElementById('custom-rmin').value) || 0.1;
-        const rangeMax = parseFloat(document.getElementById('custom-rmax').value) || 100;
+        const rangeMin = readNumber('custom-rmin') || 0.1;
+        const rangeMax = readNumber('custom-rmax') || 100;
         const probe = document.getElementById('custom-probe').value;
-        const k = parseFloat(document.getElementById('custom-k').value) || 2.5;
-        const b = parseFloat(document.getElementById('custom-b').value) || 3.0;
+        const k = Number.isFinite(readNumber('custom-k')) ? readNumber('custom-k') : 2.5;
+        const b = Number.isFinite(readNumber('custom-b')) ? readNumber('custom-b') : 3.0;
 
         if (!name) {
             showToast('Please enter a short target name');
@@ -3777,7 +3815,7 @@ const USER_CONFIG = {
             rangeMin,
             rangeMax,
             defaultSampleConc: 5.0,
-            defaultSampleIp: Number((k * Math.log10(5.0) + b).toFixed(2)),
+            defaultSampleIp: k * Math.log10(5.0) + b,
             swv: {
                 probe,
                 startV: isMB ? -0.50 : 0.10,
@@ -3795,9 +3833,9 @@ const USER_CONFIG = {
                 customExpr: `${k} * log10(C) + ${b}`,
                 r2: 0.9975,
                 stdPoints: [
-                    { c: rangeMin, ip: Number((k * Math.log10(rangeMin) + b).toFixed(2)), err: 0.12 },
-                    { c: Math.sqrt(rangeMin * rangeMax), ip: Number((k * Math.log10(Math.sqrt(rangeMin * rangeMax)) + b).toFixed(2)), err: 0.15 },
-                    { c: rangeMax, ip: Number((k * Math.log10(rangeMax) + b).toFixed(2)), err: 0.18 }
+                    { c: rangeMin, ip: k * Math.log10(rangeMin) + b, err: 0.12 },
+                    { c: Math.sqrt(rangeMin * rangeMax), ip: k * Math.log10(Math.sqrt(rangeMin * rangeMax)) + b, err: 0.15 },
+                    { c: rangeMax, ip: k * Math.log10(rangeMax) + b, err: 0.18 }
                 ]
             },
             theme: { ...palette }
