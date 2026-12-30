@@ -1,0 +1,3825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0F172A">
+    <title>MIB-Monitor — Portable Electrochemical Terminal</title>
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="MIB-Monitor">
+    <style>
+*,::after,::before{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+body,p,h1,h2,h3,h4,h5,figure,ul,ol{margin:0}
+h1,h2,h3,h4,h5{font-size:inherit;font-weight:inherit}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0;background-color:transparent}
+button,select{cursor:pointer;text-transform:none}
+button:disabled{cursor:default}
+svg,canvas,img{display:block;vertical-align:middle}
+:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+.block{display:block}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.flex{display:flex}
+.grid{display:grid}
+.absolute{position:absolute}
+.fixed{position:fixed}
+.relative{position:relative}
+.flex-col{flex-direction:column}
+.flex-1{flex:1 1 0%}
+.shrink-0{flex-shrink:0}
+.flex-wrap{flex-wrap:wrap}
+.inset-0{inset:0}
+.min-w-0{min-width:0}
+.overflow-hidden{overflow:hidden}
+.overflow-y-auto{overflow-y:auto;overscroll-behavior:contain}
+.appearance-none{appearance:none}
+.whitespace-nowrap{white-space:nowrap}
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.select-none{user-select:none;-webkit-user-select:none}
+.pointer-events-none{pointer-events:none}
+.cursor-pointer{cursor:pointer}
+.uppercase{text-transform:uppercase}
+.tracking-tight{letter-spacing:-.025em}
+.tracking-wider{letter-spacing:.05em}
+.leading-tight{line-height:1.25}
+.leading-snug{line-height:1.375}
+.leading-relaxed{line-height:1.625}
+.border{border-width:1px}
+.border-t{border-top-width:1px}
+.border-t-2{border-top-width:2px}
+.rounded-t-3xl{border-radius:24px 24px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+.-translate-x-1\/2{transform:translateX(-50%)}
+.-translate-y-1\/2{transform:translateY(-50%)}
+.backdrop-blur-\[2px\]{backdrop-filter:blur(2px)}
+.backdrop-blur-md{backdrop-filter:blur(12px)}
+.shadow-sm{box-shadow:0 1px 2px #0001}
+.shadow-xl{box-shadow:0 12px 22px #0002}
+.shadow-2xl{box-shadow:0 20px 44px #0003}
+.transition-transform{transition:transform .15s}
+.transition-all{transition:all .15s}
+.transition-colors{transition:background-color .15s,color .15s}
+.duration-200{transition-duration:.2s}
+.scale-110{transform:scale(1.1)}
+.ring-2{box-shadow:0 0 0 2px var(--card-bg),0 0 0 4px #94a3b8}
+.accent-amber-600{accent-color:#d97706}
+.items-start{align-items:flex-start}
+.justify-start{justify-content:flex-start}
+.items-end{align-items:flex-end}
+.justify-end{justify-content:flex-end}
+.items-center{align-items:center}
+.justify-center{justify-content:center}
+.items-baseline{align-items:baseline}
+.justify-between{justify-content:space-between}
+.rounded-md{border-radius:6px}
+.rounded-lg{border-radius:8px}
+.rounded-xl{border-radius:12px}
+.rounded-2xl{border-radius:16px}
+.rounded-full{border-radius:9999px}
+.font-normal{font-weight:400}
+.font-medium{font-weight:500}
+.font-semibold{font-weight:600}
+.font-bold{font-weight:700}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-right{text-align:right}
+.p-0{padding:0px}
+.p-0\.5{padding:2px}
+.p-1{padding:4px}
+.p-1\.5{padding:6px}
+.p-2{padding:8px}
+.p-3{padding:12px}
+.p-3\.5{padding:14px}
+.p-4{padding:16px}
+.p-6{padding:24px}
+.px-0\.5{padding-left:2px;padding-right:2px}
+.px-1{padding-left:4px;padding-right:4px}
+.px-2{padding-left:8px;padding-right:8px}
+.px-2\.5{padding-left:10px;padding-right:10px}
+.px-3{padding-left:12px;padding-right:12px}
+.px-3\.5{padding-left:14px;padding-right:14px}
+.px-4{padding-left:16px;padding-right:16px}
+.py-0\.5{padding-top:2px;padding-bottom:2px}
+.py-1{padding-top:4px;padding-bottom:4px}
+.py-1\.5{padding-top:6px;padding-bottom:6px}
+.py-2{padding-top:8px;padding-bottom:8px}
+.py-2\.5{padding-top:10px;padding-bottom:10px}
+.pl-8{padding-left:32px}
+.pr-9{padding-right:36px}
+.pt-0\.5{padding-top:2px}
+.pt-1{padding-top:4px}
+.pt-2{padding-top:8px}
+.pb-3\.5{padding-bottom:14px}
+.pb-4{padding-bottom:16px}
+.pb-6{padding-bottom:24px}
+.ml-0\.5{margin-left:2px}
+.mt-0\.5{margin-top:2px}
+.mt-1{margin-top:4px}
+.mt-2{margin-top:8px}
+.mb-1{margin-bottom:4px}
+.mb-1\.5{margin-bottom:6px}
+.gap-1{gap:4px}
+.gap-1\.5{gap:6px}
+.gap-2{gap:8px}
+.gap-2\.5{gap:10px}
+.gap-3{gap:12px}
+.gap-3\.5{gap:14px}
+.top-0\.5{top:2px}
+.top-1\/2{top:50%}
+.top-\[2px\]{top:2px}
+.left-0\.5{left:2px}
+.left-1\/2{left:50%}
+.left-3\.5{left:14px}
+.left-\[2px\]{left:2px}
+.right-3{right:12px}
+.bottom-20{bottom:80px}
+.w-10{width:40px}
+.w-2\.5{width:10px}
+.w-24{width:96px}
+.w-3\.5{width:14px}
+.w-4{width:16px}
+.w-5{width:20px}
+.w-7{width:28px}
+.w-8{width:32px}
+.w-9{width:36px}
+.w-\[14px\]{width:14px}
+.w-\[1px\]{width:1px}
+.w-full{width:100%}
+.h-10{height:40px}
+.h-2\.5{height:10px}
+.h-3\.5{height:14px}
+.h-4{height:16px}
+.h-5{height:20px}
+.h-7{height:28px}
+.h-8{height:32px}
+.h-9{height:36px}
+.h-\[14px\]{height:14px}
+.h-\[18px\]{height:18px}
+.h-\[215px\]{height:215px}
+.h-full{height:100%}
+.min-h-\[215px\]{min-height:215px}
+.min-h-\[345px\]{min-height:345px}
+.max-h-\[88vh\]{max-height:88vh}
+.max-w-\[420px\]{max-width:420px}
+.max-w-\[440px\]{max-width:440px}
+.space-x-1 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-left:4px}
+.space-x-1\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-left:6px}
+.space-x-2 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-left:8px}
+.space-x-2\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-left:10px}
+.space-x-3 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-left:12px}
+.space-x-3\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-left:14px}
+.space-y-1 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-top:4px}
+.space-y-1\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-top:6px}
+.space-y-2 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-top:8px}
+.space-y-2\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-top:10px}
+.space-y-3 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-top:12px}
+.space-y-3\.5 > :not([hidden]):not(.hidden) ~ :not([hidden]):not(.hidden){margin-top:14px}
+.text-\[10\.5px\]{font-size:10.5px}
+.text-\[10px\]{font-size:10px}
+.text-\[11\.5px\]{font-size:11.5px}
+.text-\[11px\]{font-size:11px}
+.text-\[12\.5px\]{font-size:12.5px}
+.text-\[12px\]{font-size:12px}
+.text-\[13\.5px\]{font-size:13.5px}
+.text-\[13px\]{font-size:13px}
+.text-\[14\.5px\]{font-size:14.5px}
+.text-\[14px\]{font-size:14px}
+.text-\[15px\]{font-size:15px}
+.text-\[16px\]{font-size:16px}
+.text-\[17px\]{font-size:17px}
+.text-\[9\.5px\]{font-size:9.5px}
+.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.col-span-2{grid-column:span 2 / span 2}
+.col-span-3{grid-column:span 3 / span 3}
+.col-span-5{grid-column:span 5 / span 5}
+.z-10{z-index:10}
+.z-20{z-index:20}
+.z-40{z-index:40}
+.z-50{z-index:50}
+.bg-amber-500\/10{background-color:#f59e0b1a}
+.bg-emerald-500\/15{background-color:#10b98126}
+.bg-rose-500\/10{background-color:#f43f5e1a}
+.bg-slate-100{background-color:#f1f5f9}
+.bg-slate-200\/80{background-color:#e2e8f0cc}
+.bg-slate-300{background-color:#cbd5e1}
+.bg-slate-500\/15{background-color:#64748b26}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-950\/55{background-color:#0206178c}
+.bg-white{background-color:#ffffff}
+.bg-white\/10{background-color:#ffffff1a}
+.border-amber-500\/30{border-color:#f59e0b4c}
+.border-rose-500\/25{border-color:#f43f5e40}
+.border-slate-300{border-color:#cbd5e1}
+.border-white\/10{border-color:#ffffff1a}
+.border-white\/15{border-color:#ffffff26}
+.dark-mode .dark\:bg-slate-600{background-color:#475569}
+.dark-mode .dark\:bg-slate-800{background-color:#1e293b}
+.dark-mode .dark\:text-amber-400{color:#fbbf24}
+.dark-mode .dark\:text-emerald-400{color:#34d399}
+.dark-mode .dark\:text-rose-400{color:#fb7185}
+.hover\:bg-rose-500\/10:hover{background-color:#f43f5e1a}
+.hover\:bg-slate-200:hover{background-color:#e2e8f0}
+.hover\:bg-slate-200\/50:hover{background-color:#e2e8f07f}
+.hover\:bg-slate-800:hover{background-color:#1e293b}
+.hover\:bg-white\/15:hover{background-color:#ffffff26}
+.hover\:text-rose-500:hover{color:#f43f5e}
+.text-amber-600{color:#d97706}
+.text-emerald-600{color:#059669}
+.text-rose-500{color:#f43f5e}
+.text-rose-600{color:#e11d48}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300\/90{color:#cbd5e1e5}
+.text-slate-500{color:#64748b}
+.text-slate-600{color:#475569}
+.text-slate-700{color:#334155}
+.text-slate-800{color:#1e293b}
+.text-white{color:#ffffff}
+@media(min-width:640px){.sm\:absolute{position:absolute}}
+@media(min-width:640px){.sm\:items-center{align-items:center}}
+@media(min-width:640px){.sm\:p-4{padding:16px}}
+@media(min-width:640px){.sm\:pb-4{padding-bottom:16px}}
+@media(min-width:640px){.sm\:rounded-2xl{border-radius:16px}}
+input.peer:checked ~ .peer-checked\:bg-accent{background-color:var(--accent)}
+input.peer:checked ~ .peer-checked\:translate-x-4{transform:translateX(16px)}
+input.peer:checked ~ .peer-checked\:translate-x-\[14px\]{transform:translateX(14px)}
+.disabled\:opacity-45:disabled{opacity:.45}
+.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}
+.hover\:underline:hover{text-decoration:underline}
+.hover\:border-accent:hover{border-color:var(--accent)}
+.border-accent\/25{border-color:var(--accent-border)}
+.hidden{display:none!important}
+
+        /* =====================================================================
+           Design Tokens & Dynamic Theme Variables
+           ===================================================================== */
+        :root {
+            /* Dynamic Target Accent (defaults to Riboflavin Amber #D97706) */
+            --accent: #D97706;
+            --accent-2: #F59E0B;
+            --accent-soft: rgba(217, 119, 6, 0.13);
+            --accent-border: rgba(217, 119, 6, 0.34);
+            --accent-glow: rgba(245, 158, 11, 0.34);
+
+            /* Light Mode Surface Tokens */
+            --outer-bg: #DCE4EE;
+            --app-bg: #F3F5FA;
+            --card-bg: #FFFFFF;
+            --card-border: #DCE3EE;
+            --subtle-bg: #F6F8FC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --plot-bg: #FAFBFD;
+            --plot-grid: #E6ECF4;
+            --nav-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        /* Dark Oscilloscope Lab Mode */
+        .dark-mode {
+            --outer-bg: #050914;
+            --app-bg: #0B1220;
+            --card-bg: #131C31;
+            --card-border: #23314D;
+            --subtle-bg: #0F172A;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --plot-bg: #080E1C;
+            --plot-grid: #1E293B;
+            --nav-bg: rgba(15, 23, 42, 0.98);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--app-bg);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Desktop-only external control bar (NEVER visible on mobile <= 520px) */
+        .desktop-toolbar {
+            display: none;
+        }
+
+        /* Mobile-first Edge-to-Edge Fullscreen App Shell (<= 520px) */
+        .app-shell {
+            width: 100%;
+            min-height: 100dvh;
+            height: 100dvh;
+            margin: 0;
+            border-radius: 0;
+            background-color: var(--app-bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.25s ease;
+        }
+
+        /* Desktop Viewport (> 520px): Crisp 9:20 Phone Frame + External Bar */
+        @media (min-width: 521px) {
+            body {
+                background: radial-gradient(circle at top, #E4ECF7 0%, var(--outer-bg) 100%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                padding: 16px;
+            }
+            body.dark-outer {
+                background: radial-gradient(circle at top, #111A2E 0%, #050914 100%);
+            }
+            .desktop-toolbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+                width: 100%;
+                max-width: 820px;
+                padding: 8px 12px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(148, 163, 184, 0.35);
+                box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.14);
+                backdrop-filter: blur(10px);
+            }
+            body.dark-outer .desktop-toolbar {
+                background: rgba(19, 28, 49, 0.92);
+                border-color: rgba(51, 65, 85, 0.7);
+                color: #F1F5F9;
+            }
+            .app-shell {
+                width: 390px;
+                height: 844px;
+                min-height: 0;
+                max-height: calc(100vh - 108px);
+                border-radius: 26px;
+                box-shadow: 0 28px 65px -16px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(148, 163, 184, 0.28);
+            }
+            .app-shell.frame-360 {
+                width: 360px;
+                height: 800px;
+            }
+        }
+
+        /* Deep Navy-Indigo Gradient Header */
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: max(14px, env(safe-area-inset-top));
+        }
+        .header-banner::after {
+            content: '';
+            position: absolute;
+            top: -36px;
+            right: -24px;
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+            transition: background 0.35s ease;
+        }
+
+        /* Elevated Surface Cards */
+        .lab-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .lab-card-accent {
+            border-top: 3px solid var(--accent);
+        }
+
+        .subtle-box {
+            background-color: var(--subtle-bg);
+            border: 1px solid var(--card-border);
+        }
+
+        /* Dynamic Accent Utilities */
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .bg-accent-soft { background-color: var(--accent-soft); }
+        .border-accent { border-color: var(--accent); }
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            box-shadow: 0 6px 16px -4px var(--accent-glow);
+        }
+
+        .btn-press {
+            transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.97);
+        }
+
+        /* Custom Select Dropdown */
+        .lab-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            color: var(--text-primary);
+            border-radius: 14px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .lab-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        /* Inputs */
+        .lab-input {
+            background-color: var(--subtle-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .lab-input:focus {
+            border-color: var(--accent);
+        }
+
+        /* Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--card-border);
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+            cursor: pointer;
+        }
+
+        /* Bottom Nav Safe Area */
+        .bottom-nav {
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+        }
+
+        /* Toast */
+        .toast-show { opacity: 1; transform: translate(-50%, 0); }
+        .toast-hide { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+            @media (min-width:521px) {
+            body {height:100dvh}
+            .desktop-toolbar {flex-shrink:0}
+            .app-shell {flex:0 1 844px;min-height:0;max-height:844px}
+        }
+        @media (max-width:360px) {
+            #app-shell header {padding-left:10px;padding-right:10px}
+            #app-shell main {padding-left:9px;padding-right:9px}
+            #app-shell header h1 + p {font-size:9px}
+            #app-shell #conn-icon-box {width:32px;height:32px}
+        }
+        @media (min-width:521px) and (max-height:580px) {
+            .desktop-toolbar{display:none} body{padding:0}
+            .app-shell{max-height:100dvh;height:100dvh;border-radius:0}
+        }
+        @media (display-mode:fullscreen) and (pointer:coarse) {
+            #btn-fullscreen,.desktop-toolbar{display:none}
+            body{padding:0}
+            .app-shell{height:100dvh;width:100%;max-height:none;border-radius:0}
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== DESKTOP-ONLY EXTERNAL CONTROL BAR ==================== -->
+<div class="desktop-toolbar">
+    <div class="flex items-center flex-wrap gap-1.5">
+        <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">View:</span>
+        <div class="inline-flex p-0.5 rounded-lg bg-slate-200/80 dark:bg-slate-800">
+            <button id="btn-view-tested" onclick="setViewMode('tested')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-white">Tested (6.45 µA)</button>
+            <button id="btn-view-blank" onclick="setViewMode('blank')" class="btn-press px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-700">Blank (No Curve)</button>
+        </div>
+        <select id="desktop-ratio-select" onchange="onRatioPresetChange(this.value)" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 border border-slate-300 text-slate-800 outline-none cursor-pointer">
+            <option value="1080x2460" selected>20.5:9 (1080×2460)</option>
+            <option value="1080x2500">20.8:9 (1080×2500)</option>
+            <option value="1080x2520">21:9 (1080×2520)</option>
+            <option value="1080x2400">20:9 (1080×2400)</option>
+            <option value="1080x2340">19.5:9 (1080×2340)</option>
+            <option value="custom">Custom (W×H)</option>
+        </select>
+    </div>
+    <div class="flex items-center flex-wrap gap-1.5">
+        <button onclick="openSettingsModal()" class="btn-press px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-200/80 hover:bg-slate-200 text-slate-800">
+            Edit Values
+        </button>
+        <button onclick="exportFullscreenPNG('tested')" class="btn-press btn-gradient px-3 py-1.5 rounded-xl text-[11px] font-bold text-white flex items-center space-x-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Export Tested PNG</span>
+        </button>
+        <button onclick="exportFullscreenPNG('blank')" class="btn-press px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center space-x-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Export Blank PNG</span>
+        </button>
+    </div>
+</div>
+
+<!-- ==================== MOBILE APP SHELL ==================== -->
+<div id="app-shell" class="app-shell">
+
+    <!-- ==================== TOP HEADER BANNER ==================== -->
+    <header class="header-banner px-4 pb-3.5 text-white shrink-0 z-20 select-none">
+        <div class="relative z-10 flex items-center justify-between gap-2">
+            <!-- App Icon & Title -->
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-white/15 shadow-sm" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2.5-6.5L13 18.5 16 12h5"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-[16px] font-bold tracking-tight leading-tight">MIB-Monitor</h1>
+                    <p class="text-[10.5px] text-slate-300/90 truncate">Portable Electrochemical Terminal</p>
+                </div>
+            </div>
+
+            <!-- Top-Right Controls -->
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <!-- Fullscreen Toggle Button -->
+                <button onclick="toggleFullscreen()" id="btn-fullscreen" title="Toggle Fullscreen" class="btn-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-200">
+                    <svg id="icon-fs-enter" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+                    </svg>
+                    <svg id="icon-fs-exit" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+                    </svg>
+                </button>
+
+                <!-- Light / Dark Mode Toggle -->
+                <button onclick="toggleLabTheme()" title="Toggle Dark/Light Mode" class="btn-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-200">
+                    <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </button>
+
+                <!-- Settings Gear Button -->
+                <button onclick="openSettingsModal()" title="Settings & Screenshot Export" class="btn-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SCROLLABLE MAIN CONTENT ==================== -->
+    <main class="flex-1 overflow-y-auto no-scrollbar p-3.5 pb-4 flex flex-col">
+
+        <!-- ==================== TAB 1: DETECT ==================== -->
+        <section id="tab-detect" class="flex-1 flex flex-col justify-between gap-3.5">
+
+            <!-- Top Group: Bluetooth + Target -->
+            <div class="space-y-3">
+                <!-- 1. Bluetooth Connection Card -->
+                <div class="lab-card p-3 flex items-center justify-between gap-2.5">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <div id="conn-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 subtle-box" style="color: var(--accent); background-color: var(--accent-soft);">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10-5 5V2l5 5L7 17"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center space-x-1.5">
+                                <span id="conn-status-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">Demo</span>
+                                <span id="conn-device-name" class="text-[13px] font-bold truncate" style="color: var(--text-primary);">HC-05</span>
+                            </div>
+                            <div id="conn-meta" class="text-[11px] font-mono-num mt-0.5 truncate" style="color: var(--text-muted);">
+                                RSSI -48 dBm · Bat 92%
+                            </div>
+                        </div>
+                    </div>
+                    <button id="btn-conn-action" onclick="handleConnButton()" class="btn-press shrink-0 px-3 py-2 rounded-xl text-[11.5px] font-semibold subtle-box" style="color: var(--text-primary);">
+                        Disconnect
+                    </button>
+                </div>
+
+                <!-- 2. Target Dropdown Selector -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between px-0.5">
+                        <div class="flex items-baseline space-x-2 min-w-0">
+                            <label for="target-dropdown" class="text-[11.5px] font-bold uppercase tracking-wider shrink-0" style="color: var(--text-secondary);">TARGET</label>
+                            <span id="target-fullname-sub" class="text-[11px] truncate" style="color: var(--text-muted);">Vitamin B2</span>
+                        </div>
+                        <button onclick="openCustomTargetModal()" class="btn-press shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-accent-soft text-accent border border-accent/25 flex items-center space-x-1">
+                            <span>+ Add</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <span id="target-dot-indicator" class="w-2.5 h-2.5 rounded-full absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="background-color: var(--accent);"></span>
+                        <select id="target-dropdown" onchange="selectTarget(this.value)" class="lab-select w-full pl-8 pr-9 py-2.5 text-[13px] font-semibold truncate cursor-pointer"></select>
+                        <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SWV Voltammogram Card (Stretches cleanly on tall 9:20 screens) -->
+            <div class="lab-card lab-card-accent p-3.5 flex-1 flex flex-col justify-between gap-2.5 min-h-[345px]">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center flex-wrap gap-1.5">
+                            <h2 class="text-[14px] font-bold" style="color: var(--text-primary);">SWV Voltammogram</h2>
+                            <span id="active-target-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-accent-soft text-accent">Riboflavin</span>
+                        </div>
+                        <p id="swv-params-text" class="text-[10.5px] font-mono-num mt-0.5 leading-snug" style="color: var(--text-muted);">
+                            0.10 to 0.40 V · Step 2 mV · 25 mV · 25 Hz
+                        </p>
+                    </div>
+
+                    <!-- Collapsible SWV Params Toggle Button -->
+                    <button onclick="toggleSwvParamsPanel()" id="btn-swv-params" class="btn-press shrink-0 flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box hover:border-accent" style="color: var(--text-primary);">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                        <span>SWV Params</span>
+                    </button>
+                </div>
+
+                <!-- Collapsible SWV Parameters Configuration Panel (Collapsed by default) -->
+                <div id="swv-params-panel" class="hidden subtle-box rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11.5px] font-bold" style="color: var(--text-primary);">SWV Scan Parameters</span>
+                        <span class="text-[10px] font-mono-num" style="color: var(--text-muted);">Probe & Window</span>
+                    </div>
+
+                    <!-- Redox Probe Selector (Hidden inside SWV Params) -->
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Redox Probe</label>
+                        <select id="swv-in-probe" onchange="onProbeSelectChange(this.value)" class="lab-input w-full px-2.5 py-1.5 text-[11.5px] font-semibold">
+                            <option value="Fc">Ferrocene (Fc, +0.255 V)</option>
+                            <option value="MB">Methylene Blue (MB, -0.260 V)</option>
+                            <option value="Custom">Custom Peak E</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Init E (V)</label>
+                            <input id="swv-in-startV" type="number" step="0.05" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Final E (V)</label>
+                            <input id="swv-in-endV" type="number" step="0.05" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Incr E (mV)</label>
+                            <input id="swv-in-stepMv" type="number" step="1" min="1" max="50" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Amplitude (mV)</label>
+                            <input id="swv-in-ampMv" type="number" step="5" min="5" max="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Frequency (Hz)</label>
+                            <input id="swv-in-freqHz" type="number" step="1" min="1" max="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Quiet Time (s)</label>
+                            <input id="swv-in-quietS" type="number" step="1" min="0" max="60" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                        </div>
+                    </div>
+
+                    <div id="swv-custom-peake-wrap" class="hidden">
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Custom Peak E (V)</label>
+                        <input id="swv-in-peakE" type="number" step="0.005" class="lab-input font-mono-num w-full px-2.5 py-1.5 text-[12px] font-semibold">
+                    </div>
+
+                    <div class="flex items-center justify-end space-x-2 pt-1">
+                        <button onclick="resetSwvParams()" class="btn-press px-2.5 py-1.5 rounded-lg text-[11px] font-semibold" style="color: var(--text-secondary);">Reset Default</button>
+                        <button onclick="applySwvParams()" class="btn-press px-3.5 py-1.5 rounded-lg text-[11px] font-bold text-white bg-accent">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Live Readout + Baseline Toggle Strip -->
+                <div class="subtle-box rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                    <div class="flex items-center space-x-3 font-mono-num">
+                        <span style="color: var(--text-muted);">E: <strong id="live-e" style="color: var(--text-primary);">0.400</strong> V</span>
+                        <span style="color: var(--text-muted);">I: <strong id="live-i" style="color: var(--text-primary);">0.82</strong> µA</span>
+                    </div>
+                    <label class="flex items-center space-x-1.5 cursor-pointer select-none shrink-0">
+                        <span class="text-[10.5px] font-semibold" style="color: var(--text-secondary);">Baseline</span>
+                        <div class="relative inline-block w-8 h-[18px]">
+                            <input type="checkbox" id="toggle-baseline" onchange="onBaselineToggle()" class="sr-only peer">
+                            <div class="w-8 h-[18px] bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:bg-accent transition-colors"></div>
+                            <div class="absolute left-[2px] top-[2px] w-[14px] h-[14px] bg-white rounded-full shadow-sm transition-transform peer-checked:translate-x-[14px]"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- High-DPI Canvas Plot (Generous height for 9:20 screens) -->
+                <div class="relative w-full flex-1 min-h-[215px] rounded-xl overflow-hidden border" style="background-color: var(--plot-bg); border-color: var(--card-border);">
+                    <canvas id="swv-canvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="grid grid-cols-5 gap-2 pt-0.5">
+                    <button id="btn-start-scan" onclick="startSwvScan()" class="btn-press btn-gradient col-span-3 py-2.5 rounded-xl text-[13px] font-bold text-white flex items-center justify-center space-x-1.5">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span id="btn-scan-label">Start SWV Scan</span>
+                    </button>
+                    <button id="btn-save-record" onclick="saveCurrentRecord()" class="btn-press col-span-2 py-2.5 rounded-xl text-[13px] font-semibold subtle-box disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center space-x-1" style="color: var(--text-primary);">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Save Result</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Result Metric KPI Cards -->
+            <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                <div class="lab-card p-3 text-center border-t-2" style="border-top-color: var(--accent);">
+                    <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">PEAK E (EP)</div>
+                    <div class="mt-1 font-mono-num text-[15px] font-bold" style="color: var(--text-primary);">
+                        <span id="res-ep">+0.254</span><span class="text-[10.5px] font-normal ml-0.5" style="color: var(--text-muted);">V</span>
+                    </div>
+                </div>
+                <div class="lab-card p-3 text-center border-t-2" style="border-top-color: var(--accent-2);">
+                    <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">PEAK I (IP)</div>
+                    <div class="mt-1 font-mono-num text-[15px] font-bold" style="color: var(--text-primary);">
+                        <span id="res-ip">6.45</span><span class="text-[10.5px] font-normal ml-0.5" style="color: var(--text-muted);">µA</span>
+                    </div>
+                </div>
+                <div class="lab-card p-3 text-center border-t-2 bg-accent-soft" style="border-top-color: var(--accent); border-color: var(--accent-border);">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-accent">CONC. (C)</div>
+                    <div id="res-conc" class="mt-1 font-mono-num text-[14.5px] font-bold text-accent truncate">5.89 µM</div>
+                    <div id="res-range-badge" class="hidden mt-0.5 text-[9.5px] font-bold text-amber-600 dark:text-amber-400"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 2: CALIBRATE ==================== -->
+        <section id="tab-calibrate" class="hidden space-y-3.5 pb-4">
+
+            <!-- Synced Target Dropdown -->
+            <div class="relative">
+                <span id="cal-target-dot" class="w-2.5 h-2.5 rounded-full absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="background-color: var(--accent);"></span>
+                <select id="cal-target-dropdown" onchange="selectTarget(this.value)" class="lab-select w-full pl-8 pr-9 py-2.5 text-[13px] font-semibold truncate cursor-pointer"></select>
+                <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </div>
+
+            <!-- 1. Dedicated Detection Range & Unit Card -->
+            <div class="lab-card p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-[13px] font-bold" style="color: var(--text-primary);">Detection Range & Unit</h3>
+                    <span id="cal-range-badge" class="font-mono-num text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-accent-soft text-accent">Linear Range: 0.1 – 100 µM</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Unit</label>
+                        <select id="cal-unit-select" onchange="onRangeOrUnitChange()" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-bold">
+                            <option value="pM">pM</option>
+                            <option value="nM">nM</option>
+                            <option value="µM">µM</option>
+                            <option value="mM">mM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Range Min</label>
+                        <input id="cal-range-min" type="number" step="any" min="0.0001" oninput="onRangeOrUnitChange()" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Range Max</label>
+                        <input id="cal-range-max" type="number" step="any" min="0.001" oninput="onRangeOrUnitChange()" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Interactive Calibration Curve Card -->
+            <div class="lab-card lab-card-accent p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-[14px] font-bold" style="color: var(--text-primary);">Calibration Curve</h2>
+                        <p id="cal-axis-subtitle" class="text-[11px]" style="color: var(--text-muted);">Ip (µA) vs. log₁₀(C / µM)</p>
+                    </div>
+                    <span id="cal-r2-badge" class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-lg bg-accent-soft text-accent">R² = 0.9984</span>
+                </div>
+
+                <div class="relative w-full h-[215px] rounded-xl overflow-hidden border" style="background-color: var(--plot-bg); border-color: var(--card-border);">
+                    <canvas id="cal-canvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <div class="subtle-box rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                    <span class="font-medium shrink-0" style="color: var(--text-muted);">Equation</span>
+                    <span id="cal-eq-text" class="font-mono-num font-bold text-accent truncate">Ip = 3.20 · log₁₀(C) + 3.99</span>
+                </div>
+            </div>
+
+            <!-- 3. Calibration Model & Formula Card -->
+            <div class="lab-card p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-[13px] font-bold" style="color: var(--text-primary);">Calibration Model & Formula</h3>
+                    <button onclick="resetActiveTargetCalibration()" class="btn-press text-[11px] font-semibold text-accent hover:underline">Reset Target</button>
+                </div>
+
+                <!-- Segmented Mode Selector -->
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-xl subtle-box">
+                    <button id="mode-btn-log" onclick="setCalMode('log-linear')" class="btn-press py-1.5 rounded-lg text-[11px] font-bold">Log-Linear</button>
+                    <button id="mode-btn-lin" onclick="setCalMode('linear')" class="btn-press py-1.5 rounded-lg text-[11px] font-bold">Linear</button>
+                    <button id="mode-btn-cus" onclick="setCalMode('custom')" class="btn-press py-1.5 rounded-lg text-[11px] font-bold">Custom</button>
+                </div>
+
+                <!-- Standard k & b Controls -->
+                <div id="cal-kb-controls" class="space-y-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label id="cal-k-label" class="text-[11.5px] font-medium" style="color: var(--text-secondary);">Slope k (µA / decade)</label>
+                            <input id="cal-k-num" type="number" step="0.01" oninput="updateCalParam('k', this.value)" class="lab-input font-mono-num w-24 text-right px-2 py-1 text-[12px] font-semibold">
+                        </div>
+                        <input id="cal-k-slider" type="range" step="0.05" min="0.05" max="10" oninput="updateCalParam('k', this.value)" class="w-full">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label class="text-[11.5px] font-medium" style="color: var(--text-secondary);">Intercept b (µA)</label>
+                            <input id="cal-b-num" type="number" step="0.01" oninput="updateCalParam('b', this.value)" class="lab-input font-mono-num w-24 text-right px-2 py-1 text-[12px] font-semibold">
+                        </div>
+                        <input id="cal-b-slider" type="range" step="0.05" min="-5" max="10" oninput="updateCalParam('b', this.value)" class="w-full">
+                    </div>
+                </div>
+
+                <!-- Custom Formula Controls -->
+                <div id="cal-custom-controls" class="hidden space-y-2">
+                    <label class="block text-[11px] font-semibold" style="color: var(--text-secondary);">
+                        Custom Expression: <span class="font-mono-num text-accent">Ip = f(C)</span>
+                    </label>
+                    <input id="cal-custom-expr" type="text" placeholder="e.g. 3.20 * log10(C) + 3.986" oninput="onCustomFormulaInput(this.value)" class="lab-input font-mono-num w-full px-3 py-2 text-[12px] font-semibold">
+                    <div id="cal-formula-status" class="text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400">
+                        Supports: +, -, *, /, ^, log10(C), ln(C), sqrt(C), exp(C), abs(C)
+                    </div>
+                </div>
+
+                <!-- Collapsible Standard Data Points Table -->
+                <div class="pt-1 border-t" style="border-color: var(--card-border);">
+                    <button onclick="toggleStdPointsTable()" class="w-full flex items-center justify-between py-1.5 text-[12px] font-bold" style="color: var(--text-primary);">
+                        <span>Standard Data Points (<span id="std-unit-header">µM</span>)</span>
+                        <svg id="std-chevron" class="w-4 h-4 transition-transform" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+
+                    <div id="std-points-panel" class="hidden mt-2 space-y-2">
+                        <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold uppercase px-1" style="color: var(--text-muted);">
+                            <div class="col-span-5">Conc. (<span id="std-col-unit">µM</span>)</div>
+                            <div class="col-span-5">Ip (µA)</div>
+                            <div class="col-span-2 text-right">Del</div>
+                        </div>
+                        <div id="std-points-rows" class="space-y-1.5"></div>
+                        <div class="flex items-center justify-between pt-1">
+                            <button onclick="addStdPoint()" class="btn-press px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-accent-soft text-accent">+ Add Point</button>
+                            <button onclick="autoFitStdPoints()" class="btn-press px-3 py-1.5 rounded-lg text-[11px] font-bold subtle-box hover:border-accent" style="color: var(--text-primary);">Auto-Fit Curve</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="saveCalibrationChanges()" class="btn-press btn-gradient w-full py-2.5 rounded-xl text-[12.5px] font-bold text-white">
+                    Apply & Save Calibration
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ==================== TAB 3: HISTORY ==================== -->
+        <section id="tab-history" class="hidden space-y-3.5 pb-4">
+
+            <!-- Summary Bar + Filter + Export CSV -->
+            <div class="lab-card p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center space-x-3.5">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Total</div>
+                            <div id="stat-total-scans" class="font-mono-num text-[17px] font-bold" style="color: var(--text-primary);">0</div>
+                        </div>
+                        <div class="w-[1px] h-7" style="background-color: var(--card-border);"></div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Shown</div>
+                            <div id="stat-filtered-scans" class="font-mono-num text-[17px] font-bold text-accent">0</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-1.5">
+                        <button onclick="clearAllHistory()" class="btn-press px-2.5 py-2 rounded-xl text-[11.5px] font-semibold subtle-box hover:text-rose-500" style="color: var(--text-secondary);">
+                            Clear
+                        </button>
+                        <button onclick="exportHistoryCSV()" class="btn-press btn-gradient px-3 py-2 rounded-xl text-[11.5px] font-bold text-white flex items-center space-x-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>Export CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Target Filter Dropdown -->
+                <div class="relative">
+                    <select id="history-filter-select" onchange="setHistoryFilter(this.value)" class="lab-input w-full px-3 py-2 text-[12px] font-semibold appearance-none cursor-pointer"></select>
+                    <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- History List -->
+            <div id="history-list" class="space-y-2.5"></div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== FIXED 3-TAB BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav shrink-0 grid grid-cols-3 gap-1 px-3 pt-2 border-t backdrop-blur-md select-none z-20" style="background-color: var(--nav-bg); border-color: var(--card-border);">
+        <button id="nav-detect" onclick="switchTab('detect')" class="btn-press flex flex-col items-center justify-center py-1 rounded-xl text-accent">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span class="text-[11px] font-bold mt-0.5">Detect</span>
+        </button>
+
+        <button id="nav-calibrate" onclick="switchTab('calibrate')" class="btn-press flex flex-col items-center justify-center py-1 rounded-xl" style="color: var(--text-muted);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+            </svg>
+            <span class="text-[11px] font-medium mt-0.5">Calibrate</span>
+        </button>
+
+        <button id="nav-history" onclick="switchTab('history')" class="btn-press flex flex-col items-center justify-center py-1 rounded-xl" style="color: var(--text-muted);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+            </svg>
+            <span class="text-[11px] font-medium mt-0.5">History</span>
+        </button>
+    </nav>
+
+    <!-- ==================== SETTINGS & SCREENSHOT EXPORT MODAL ==================== -->
+    <div id="settings-modal" class="hidden fixed sm:absolute inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="closeSettingsModal()" class="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px]"></div>
+        <div class="relative w-full max-w-[440px] max-h-[88vh] overflow-y-auto no-scrollbar lab-card rounded-t-3xl sm:rounded-2xl p-4 pb-6 sm:pb-4 space-y-3.5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-[15px] font-bold" style="color: var(--text-primary);">Settings & Comparison Export</h3>
+                    <p class="text-[11px]" style="color: var(--text-muted);">Switch Tested/Blank view & export zero-border PNG</p>
+                </div>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-slate-200/50" style="color: var(--text-muted);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Live View State Toggle (Tested vs Blank) -->
+            <div class="subtle-box rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-bold" style="color: var(--text-primary);">Display Mode (Comparison)</span>
+                    <span id="modal-view-badge" class="text-[10.5px] font-bold text-accent">Tested</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl" style="background-color: var(--card-bg); border: 1px solid var(--card-border);">
+                    <button id="modal-btn-tested" onclick="setViewMode('tested')" class="btn-press py-1.5 rounded-lg text-[11.5px] font-bold text-white bg-accent">Tested (6.45 µA)</button>
+                    <button id="modal-btn-blank" onclick="setViewMode('blank')" class="btn-press py-1.5 rounded-lg text-[11.5px] font-semibold" style="color: var(--text-secondary);">Blank (No Curve)</button>
+                </div>
+                <label class="flex items-center justify-between gap-2 pt-0.5 cursor-pointer">
+                    <span class="text-[11px]" style="color: var(--text-secondary);">Show subtle "Ready to scan" watermark in Blank mode</span>
+                    <input type="checkbox" id="set-blank-watermark" onchange="onBlankWatermarkToggle(this.checked)" class="w-4 h-4 accent-amber-600">
+                </label>
+            </div>
+
+            <!-- Quick Simulation Data Override -->
+            <div class="subtle-box rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-bold" style="color: var(--text-primary);">Quick Simulation Data Override</span>
+                    <span id="modal-target-label" class="text-[10.5px] font-bold text-accent">Riboflavin</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Peak Ip (µA)</label>
+                        <input id="override-ip" type="number" step="0.01" min="0.05" value="6.45" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Conc. (<span id="modal-unit-label">µM</span>)</label>
+                        <input id="override-conc" type="number" step="0.01" min="0.001" value="5.89" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Peak Ep (V)</label>
+                        <input id="override-ep" type="number" step="0.001" value="0.254" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                </div>
+
+                <label class="flex items-center justify-between gap-3 pt-1 cursor-pointer">
+                    <div>
+                        <div class="text-[12px] font-semibold" style="color: var(--text-primary);">Lock Exact Display Values (for Screenshot)</div>
+                        <div class="text-[10px]" style="color: var(--text-muted);">Keep exact Ip & Conc without random noise drift</div>
+                    </div>
+                    <div class="relative inline-block w-9 h-5 shrink-0">
+                        <input type="checkbox" id="set-lock-exact" checked class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:bg-accent transition-colors"></div>
+                        <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform peer-checked:translate-x-4"></div>
+                    </div>
+                </label>
+
+                <button onclick="applySimulationOverride()" class="btn-press w-full py-2 rounded-xl text-[12px] font-bold text-white bg-accent">
+                    Apply Values & Re-Render
+                </button>
+            </div>
+
+            <!-- Export Fullscreen Mobile Screenshot (PNG) -->
+            <div class="subtle-box rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-[12px] font-bold" style="color: var(--text-primary);">Export Zero-Border Mobile PNG</div>
+                    <button onclick="autoDetectPhoneResolution()" class="btn-press px-2 py-1 rounded-lg text-[10px] font-bold bg-accent-soft text-accent">Auto-Detect Phone</button>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-secondary);">Screen Aspect Ratio / Resolution</label>
+                    <select id="modal-ratio-select" onchange="onRatioPresetChange(this.value)" class="lab-input font-mono-num w-full px-2.5 py-1.5 text-[11.5px] font-semibold">
+                        <option value="1080x2460" selected>20.5:9 (1080×2460) — Tall Android Default</option>
+                        <option value="1080x2500">20.8:9 (1080×2500)</option>
+                        <option value="1080x2520">21:9 (1080×2520)</option>
+                        <option value="1080x2400">20:9 (1080×2400)</option>
+                        <option value="1080x2340">19.5:9 (1080×2340)</option>
+                        <option value="custom">Custom (W × H)</option>
+                    </select>
+                </div>
+
+                <div id="custom-res-inputs" class="hidden grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Width (px)</label>
+                        <input id="export-custom-w" type="number" min="540" max="2160" value="1080" oninput="onCustomResInput()" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold mb-1" style="color: var(--text-muted);">Height (px)</label>
+                        <input id="export-custom-h" type="number" min="1080" max="4000" value="2460" oninput="onCustomResInput()" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-semibold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                    <button onclick="exportFullscreenPNG('tested')" class="btn-press btn-gradient py-2.5 rounded-xl text-[12px] font-bold text-white flex items-center justify-center space-x-1">
+                        <span>Export Tested PNG</span>
+                    </button>
+                    <button onclick="exportFullscreenPNG('blank')" class="btn-press py-2.5 rounded-xl text-[12px] font-bold bg-slate-900 text-white flex items-center justify-center space-x-1">
+                        <span>Export Blank PNG</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+                <button onclick="resetToDefaultDemo()" class="btn-press px-3 py-2.5 rounded-xl text-[11.5px] font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/25">
+                    Reset to Default (6.45 µA / 5.89 µM)
+                </button>
+                <button onclick="closeSettingsModal()" class="btn-press px-4 py-2.5 rounded-xl text-[12.5px] font-bold subtle-box" style="color: var(--text-primary);">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CONNECT DEVICE MODAL ==================== -->
+    <div id="connect-modal" class="hidden fixed sm:absolute inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="closeConnectModal()" class="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px]"></div>
+        <div class="relative w-full max-w-[420px] lab-card rounded-t-3xl sm:rounded-2xl p-4 pb-6 sm:pb-4 space-y-3.5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-[15px] font-bold" style="color: var(--text-primary);">Connect Bluetooth</h3>
+                    <p class="text-[11px]" style="color: var(--text-muted);">Simulated modules or a BLE connection test</p>
+                </div>
+                <button onclick="closeConnectModal()" class="p-1.5 rounded-full hover:bg-slate-200/50" style="color: var(--text-muted);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl subtle-box">
+                <button id="modal-tab-virtual" onclick="switchConnectModalTab('virtual')" class="btn-press py-1.5 rounded-lg text-[12px] font-bold text-white bg-accent">Demo Modules</button>
+                <button id="modal-tab-ble" onclick="switchConnectModalTab('ble')" class="btn-press py-1.5 rounded-lg text-[12px] font-semibold" style="color: var(--text-secondary);">Web Bluetooth</button>
+            </div>
+
+            <div id="panel-conn-virtual" class="space-y-2.5">
+                <button onclick="connectVirtualDevice('HC-05', -48, 92)" class="btn-press w-full p-3 rounded-xl subtle-box hover:border-accent flex items-center justify-between text-left">
+                    <div>
+                        <div class="text-[13.5px] font-bold" style="color: var(--text-primary);">HC-05</div>
+                        <div class="text-[10.5px] font-mono-num mt-0.5" style="color: var(--text-muted);">Bluetooth · Bat 92% · -48 dBm</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-accent-soft text-accent">Connect</span>
+                </button>
+                <button onclick="connectVirtualDevice('HC-06', -55, 86)" class="btn-press w-full p-3 rounded-xl subtle-box hover:border-accent flex items-center justify-between text-left">
+                    <div>
+                        <div class="text-[13.5px] font-bold" style="color: var(--text-primary);">HC-06</div>
+                        <div class="text-[10.5px] font-mono-num mt-0.5" style="color: var(--text-muted);">Bluetooth · Bat 86% · -55 dBm</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-accent-soft text-accent">Connect</span>
+                </button>
+            </div>
+
+            <div id="panel-conn-ble" class="hidden space-y-3">
+                <div class="space-y-2">
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Service UUID</label>
+                        <input id="ble-service-uuid" type="text" value="0000ffe0-0000-1000-8000-00805f9b34fb" class="lab-input font-mono-num w-full px-2.5 py-1.5 text-[11px]">
+                    </div>
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Characteristic UUID</label>
+                        <input id="ble-char-uuid" type="text" value="0000ffe1-0000-1000-8000-00805f9b34fb" class="lab-input font-mono-num w-full px-2.5 py-1.5 text-[11px]">
+                    </div>
+                </div>
+                <div id="ble-feedback-box" class="hidden rounded-xl px-3 py-2 text-[11px] leading-relaxed bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400"></div>
+                <button onclick="scanRealWebBluetooth()" class="btn-press btn-gradient w-full py-2.5 rounded-xl text-[12.5px] font-bold text-white">
+                    Scan Real BLE Device
+                </button>
+                <p class="text-[10px] text-center" style="color: var(--text-muted);">
+                    Requires a compatible BLE device and browser. Connection test only. SWV data are simulated.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADD CUSTOM TARGET MODAL ==================== -->
+    <div id="custom-target-modal" class="hidden fixed sm:absolute inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="closeCustomTargetModal()" class="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px]"></div>
+        <div class="relative w-full max-w-[420px] max-h-[88vh] overflow-y-auto no-scrollbar lab-card rounded-t-3xl sm:rounded-2xl p-4 pb-6 sm:pb-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-[15px] font-bold" style="color: var(--text-primary);">Add Custom Target</h3>
+                    <p class="text-[11px]" style="color: var(--text-muted);">Create a new analyte profile</p>
+                </div>
+                <button onclick="closeCustomTargetModal()" class="p-1.5 rounded-full hover:bg-slate-200/50" style="color: var(--text-muted);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Short Name</label>
+                        <input id="custom-name" type="text" placeholder="e.g., DA" class="lab-input w-full px-2.5 py-1.5 text-[12px]">
+                    </div>
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Full Name</label>
+                        <input id="custom-fullname" type="text" placeholder="e.g., Dopamine" class="lab-input w-full px-2.5 py-1.5 text-[12px]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Unit</label>
+                        <select id="custom-unit" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px] font-bold">
+                            <option value="pM">pM</option>
+                            <option value="nM">nM</option>
+                            <option value="µM" selected>µM</option>
+                            <option value="mM">mM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Range Min</label>
+                        <input id="custom-rmin" type="number" step="any" value="0.1" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                    </div>
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Range Max</label>
+                        <input id="custom-rmax" type="number" step="any" value="100" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">SWV Probe</label>
+                        <select id="custom-probe" class="lab-input w-full px-2 py-1.5 text-[12px] font-semibold">
+                            <option value="Fc">Fc (+0.255V)</option>
+                            <option value="MB">MB (-0.260V)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Slope k</label>
+                        <input id="custom-k" type="number" step="0.05" value="2.50" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                    </div>
+                    <div>
+                        <label class="block text-[10.5px] font-semibold mb-1" style="color: var(--text-secondary);">Intercept b</label>
+                        <input id="custom-b" type="number" step="0.05" value="3.00" class="lab-input font-mono-num w-full px-2 py-1.5 text-[12px]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10.5px] font-semibold mb-1.5" style="color: var(--text-secondary);">Accent Color</label>
+                    <div id="custom-color-picker" class="flex items-center space-x-2.5"></div>
+                </div>
+            </div>
+
+            <button onclick="createCustomTarget()" class="btn-press btn-gradient w-full py-2.5 rounded-xl text-[13px] font-bold text-white">
+                Add Target
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-hide fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11.5px] font-semibold px-4 py-2 rounded-full shadow-xl border border-white/10 transition-all duration-200 z-50 whitespace-nowrap">
+        Notification
+    </div>
+
+</div>
+
+<script>
+// ================= USER CONFIGURATION =================
+// Default target: Riboflavin (Vitamin B2), Ip = 6.45 µA, Conc = 5.89 µM, Ep = +0.254 V
+// Calibration: Ip = 3.20 * log10(C) + 3.986  ->  at C = 5.89 µM, Ip = 6.450 µA
+const USER_CONFIG = {
+    configVersion: '2026.2',
+    defaultTargetId: 'RF',
+    defaultBluetoothDevice: 'HC-05',
+    targets: {
+        RF: {
+            id: 'RF',
+            name: 'Riboflavin',
+            fullName: 'Vitamin B2',
+            unit: 'µM',
+            rangeMin: 0.1,
+            rangeMax: 100,
+            defaultSampleConc: 5.89,
+            defaultSampleIp: 6.45,
+            swv: {
+                probe: 'Fc',
+                startV: 0.10,
+                endV: 0.40,
+                stepMv: 2,
+                ampMv: 25,
+                freqHz: 25,
+                quietS: 2,
+                peakE: 0.254
+            },
+            calibration: {
+                mode: 'log-linear',
+                k: 3.20,
+                b: 3.986,
+                customExpr: '3.20 * log10(C) + 3.986',
+                r2: 0.9984,
+                stdPoints: [
+                    { c: 0.1, ip: 0.79, err: 0.10 },
+                    { c: 1.0, ip: 3.99, err: 0.14 },
+                    { c: 10.0, ip: 7.18, err: 0.18 },
+                    { c: 100.0, ip: 10.38, err: 0.22 }
+                ]
+            },
+            theme: {
+                primary: '#D97706',
+                secondary: '#F59E0B',
+                soft: 'rgba(217, 119, 6, 0.13)',
+                border: 'rgba(217, 119, 6, 0.34)',
+                glow: 'rgba(245, 158, 11, 0.34)'
+            }
+        },
+        ATP: {
+            id: 'ATP',
+            name: 'ATP',
+            fullName: 'Adenosine Triphosphate',
+            unit: 'µM',
+            rangeMin: 0.1,
+            rangeMax: 100,
+            defaultSampleConc: 5.89,
+            defaultSampleIp: 6.45,
+            swv: {
+                probe: 'Fc',
+                startV: 0.10,
+                endV: 0.40,
+                stepMv: 2,
+                ampMv: 25,
+                freqHz: 25,
+                quietS: 2,
+                peakE: 0.254
+            },
+            calibration: {
+                mode: 'log-linear',
+                k: 3.20,
+                b: 3.986,
+                customExpr: '3.20 * log10(C) + 3.986',
+                r2: 0.9976,
+                stdPoints: [
+                    { c: 0.1, ip: 0.78, err: 0.10 },
+                    { c: 1.0, ip: 3.98, err: 0.14 },
+                    { c: 10.0, ip: 7.20, err: 0.18 },
+                    { c: 100.0, ip: 10.39, err: 0.22 }
+                ]
+            },
+            theme: {
+                primary: '#0284C7',
+                secondary: '#06B6D4',
+                soft: 'rgba(2, 132, 199, 0.12)',
+                border: 'rgba(2, 132, 199, 0.34)',
+                glow: 'rgba(6, 182, 212, 0.34)'
+            }
+        },
+        FAD: {
+            id: 'FAD',
+            name: 'FAD',
+            fullName: 'Flavin Adenine Dinucleotide',
+            unit: 'µM',
+            rangeMin: 0.1,
+            rangeMax: 100,
+            defaultSampleConc: 5.89,
+            defaultSampleIp: 6.45,
+            swv: {
+                probe: 'Fc',
+                startV: 0.10,
+                endV: 0.40,
+                stepMv: 2,
+                ampMv: 25,
+                freqHz: 25,
+                quietS: 2,
+                peakE: 0.254
+            },
+            calibration: {
+                mode: 'log-linear',
+                k: 3.20,
+                b: 3.986,
+                customExpr: '3.20 * log10(C) + 3.986',
+                r2: 0.9968,
+                stdPoints: [
+                    { c: 0.1, ip: 0.80, err: 0.10 },
+                    { c: 1.0, ip: 3.97, err: 0.14 },
+                    { c: 10.0, ip: 7.19, err: 0.18 },
+                    { c: 100.0, ip: 10.37, err: 0.22 }
+                ]
+            },
+            theme: {
+                primary: '#7C3AED',
+                secondary: '#A855F7',
+                soft: 'rgba(124, 58, 237, 0.13)',
+                border: 'rgba(124, 58, 237, 0.34)',
+                glow: 'rgba(168, 85, 247, 0.34)'
+            }
+        }
+    }
+};
+// ================= END USER CONFIGURATION =================
+
+    if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+    }
+    function escapeText(value) {
+        return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    }
+
+    /**
+     * =========================================================================
+     * 1. Storage, Palettes & Application State
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'mib_monitor_state_v3';
+
+    const COLOR_PALETTES = [
+        { primary: '#D97706', secondary: '#F59E0B', soft: 'rgba(217, 119, 6, 0.13)', border: 'rgba(217, 119, 6, 0.34)', glow: 'rgba(245, 158, 11, 0.34)' },
+        { primary: '#0284C7', secondary: '#06B6D4', soft: 'rgba(2, 132, 199, 0.12)', border: 'rgba(2, 132, 199, 0.34)', glow: 'rgba(6, 182, 212, 0.34)' },
+        { primary: '#7C3AED', secondary: '#A855F7', soft: 'rgba(124, 58, 237, 0.13)', border: 'rgba(124, 58, 237, 0.34)', glow: 'rgba(168, 85, 247, 0.34)' },
+        { primary: '#059669', secondary: '#10B981', soft: 'rgba(5, 150, 105, 0.13)', border: 'rgba(5, 150, 105, 0.34)', glow: 'rgba(16, 185, 129, 0.34)' },
+        { primary: '#E11D48', secondary: '#F43F5E', soft: 'rgba(225, 29, 72, 0.13)', border: 'rgba(225, 29, 72, 0.34)', glow: 'rgba(244, 63, 94, 0.34)' },
+        { primary: '#4F46E5', secondary: '#6366F1', soft: 'rgba(79, 70, 229, 0.13)', border: 'rgba(79, 70, 229, 0.34)', glow: 'rgba(99, 102, 241, 0.34)' }
+    ];
+
+    function cloneDefaultTargets() {
+        return JSON.parse(JSON.stringify(USER_CONFIG.targets));
+    }
+
+    let TARGETS = cloneDefaultTargets();
+
+    const state = {
+        darkMode: false,
+        activeTab: 'detect',
+        activeTargetId: USER_CONFIG.defaultTargetId || 'RF',
+        viewMode: 'tested', // 'tested' | 'blank'
+        showBlankWatermark: false,
+        exportRes: { w: 1080, h: 2460, preset: '1080x2460' },
+        override: {
+            lockExact: true,
+            ip: 6.45,
+            conc: 5.89,
+            ep: 0.254
+        },
+        connection: {
+            mode: 'virtual', // 'disconnected' | 'virtual' | 'ble'
+            deviceName: USER_CONFIG.defaultBluetoothDevice || 'HC-05',
+            rssi: -48,
+            battery: 92,
+            bleDevice: null,
+            bleChar: null
+        },
+        isScanning: false,
+        scanTimer: null,
+        scanData: [],
+        lastMeasurement: null,
+        history: [
+            {
+                id: 'rec-init-1',
+                targetId: 'RF',
+                targetName: 'Riboflavin',
+                ep: 0.254,
+                ip: 6.45,
+                concValue: '5.89',
+                unit: 'µM',
+                timestamp: '2026-12-21 09:42:18',
+                device: 'HC-05'
+            }
+        ],
+        historyFilter: 'ALL',
+        selectedCustomColorIdx: 3,
+        clearHistoryArmed: false
+    };
+
+    let toastTimeout = null;
+
+    function getCSSVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatEp(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return '--';
+        return (num >= 0 ? '+' : '') + num.toFixed(3);
+    }
+
+    function formatConcNumber(c) {
+        if (!Number.isFinite(c) || c <= 0) return '0.00';
+        if (c < 0.01) return c.toExponential(2);
+        if (c < 10) return c.toFixed(2);
+        if (c < 100) return c.toFixed(2);
+        return c.toFixed(1);
+    }
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('toast-hide');
+        el.classList.add('toast-show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            el.classList.remove('toast-show');
+            el.classList.add('toast-hide');
+        }, 2300);
+    }
+
+    function persistState() {
+        try {
+            const payload = {
+                configVersion: USER_CONFIG.configVersion,
+                darkMode: state.darkMode,
+                activeTargetId: state.activeTargetId,
+                override: state.override,
+                exportRes: state.exportRes,
+                targets: TARGETS,
+                history: state.history
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+    }
+
+    function loadPersistedState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const saved = JSON.parse(raw);
+            if (!saved || saved.configVersion !== USER_CONFIG.configVersion) return;
+            if (saved.targets && Object.keys(saved.targets).length > 0) {
+                TARGETS = saved.targets;
+            }
+            if (saved.activeTargetId && TARGETS[saved.activeTargetId]) {
+                state.activeTargetId = saved.activeTargetId;
+            }
+            if (typeof saved.darkMode === 'boolean') state.darkMode = saved.darkMode;
+            if (saved.override) state.override = { ...state.override, ...saved.override };
+            if (saved.exportRes && saved.exportRes.w && saved.exportRes.h) {
+                state.exportRes = saved.exportRes;
+            }
+            if (Array.isArray(saved.history)) state.history = saved.history;
+        } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 2. Theme, Fullscreen, View Mode & Export Ratio Controls
+     * =========================================================================
+     */
+    function applyLabTheme() {
+        document.documentElement.classList.toggle('dark-mode', state.darkMode);
+        document.body.classList.toggle('dark-outer', state.darkMode);
+        document.getElementById('icon-moon').classList.toggle('hidden', state.darkMode);
+        document.getElementById('icon-sun').classList.toggle('hidden', !state.darkMode);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', state.darkMode ? '#0B1220' : '#0F172A');
+        requestAnimationFrame(() => {
+            if (state.activeTab === 'detect') renderSwvChart();
+            if (state.activeTab === 'calibrate') renderCalChart();
+        });
+    }
+
+    function toggleLabTheme() {
+        state.darkMode = !state.darkMode;
+        applyLabTheme();
+        persistState();
+    }
+
+    async function toggleFullscreen() {
+        const doc = document;
+        const elem = doc.documentElement;
+        try {
+            if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+                if (elem.requestFullscreen) await elem.requestFullscreen();
+                else if (elem.webkitRequestFullscreen) await elem.webkitRequestFullscreen();
+                else showToast('Try Add to Home Screen for an app window');
+            } else {
+                if (doc.exitFullscreen) await doc.exitFullscreen();
+                else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+            }
+        } catch (e) {
+            showToast('Fullscreen unavailable. Try Add to Home Screen.');
+        }
+    }
+
+    function updateFullscreenIcons() {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        document.getElementById('icon-fs-enter').classList.toggle('hidden', isFs);
+        document.getElementById('icon-fs-exit').classList.toggle('hidden', !isFs);
+    }
+
+    function setDesktopFrame(size) {
+        const shell = document.getElementById('app-shell');
+        if (size === '360') shell.classList.add('frame-360');
+        else shell.classList.remove('frame-360');
+        requestAnimationFrame(() => {
+            if (state.activeTab === 'detect') renderSwvChart();
+            if (state.activeTab === 'calibrate') renderCalChart();
+        });
+    }
+
+    function setViewMode(mode) {
+        state.viewMode = mode === 'blank' ? 'blank' : 'tested';
+        const isBlank = state.viewMode === 'blank';
+
+        const bt = document.getElementById('btn-view-tested');
+        const bb = document.getElementById('btn-view-blank');
+        if (bt && bb) {
+            bt.className = !isBlank
+                ? 'btn-press px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-white'
+                : 'btn-press px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600';
+            bb.className = isBlank
+                ? 'btn-press px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-white'
+                : 'btn-press px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600';
+        }
+
+        const mt = document.getElementById('modal-btn-tested');
+        const mb = document.getElementById('modal-btn-blank');
+        const badge = document.getElementById('modal-view-badge');
+        if (mt && mb && badge) {
+            badge.textContent = isBlank ? 'Blank (No Curve)' : 'Tested';
+            mt.className = !isBlank
+                ? 'btn-press py-1.5 rounded-lg text-[11.5px] font-bold text-white bg-accent'
+                : 'btn-press py-1.5 rounded-lg text-[11.5px] font-semibold';
+            mt.style.color = !isBlank ? '' : 'var(--text-secondary)';
+            mb.className = isBlank
+                ? 'btn-press py-1.5 rounded-lg text-[11.5px] font-bold text-white bg-accent'
+                : 'btn-press py-1.5 rounded-lg text-[11.5px] font-semibold';
+            mb.style.color = isBlank ? '' : 'var(--text-secondary)';
+        }
+
+        if (isBlank) {
+            renderBlankStandbyUI();
+        } else {
+            renderCompletedScanInstant();
+        }
+    }
+
+    function onBlankWatermarkToggle(checked) {
+        state.showBlankWatermark = !!checked;
+        if (state.viewMode === 'blank') renderSwvChart();
+    }
+
+    function renderBlankStandbyUI() {
+        const t = TARGETS[state.activeTargetId];
+        document.getElementById('live-e').textContent = '--';
+        document.getElementById('live-i').textContent = '--';
+        document.getElementById('res-ep').textContent = '--';
+        document.getElementById('res-ip').textContent = '--';
+        document.getElementById('res-conc').textContent = `-- ${t.unit}`;
+        document.getElementById('res-range-badge').classList.add('hidden');
+        document.getElementById('btn-save-record').disabled = true;
+        renderSwvChart();
+    }
+
+    function onRatioPresetChange(val) {
+        state.exportRes.preset = val;
+        const dSel = document.getElementById('desktop-ratio-select');
+        const mSel = document.getElementById('modal-ratio-select');
+        if (dSel) dSel.value = val;
+        if (mSel) mSel.value = val;
+
+        const customWrap = document.getElementById('custom-res-inputs');
+        if (val === 'custom') {
+            if (customWrap) customWrap.classList.remove('hidden');
+            onCustomResInput();
+            if (document.getElementById('settings-modal').classList.contains('hidden')) {
+                openSettingsModal();
+            }
+        } else {
+            if (customWrap) customWrap.classList.add('hidden');
+            const [w, h] = val.split('x').map(Number);
+            if (w && h) {
+                state.exportRes.w = w;
+                state.exportRes.h = h;
+                document.getElementById('export-custom-w').value = w;
+                document.getElementById('export-custom-h').value = h;
+            }
+        }
+        persistState();
+    }
+
+    function onCustomResInput() {
+        const w = parseInt(document.getElementById('export-custom-w').value, 10);
+        const h = parseInt(document.getElementById('export-custom-h').value, 10);
+        if (w >= 540 && h >= 1080) {
+            state.exportRes.w = w;
+            state.exportRes.h = h;
+            persistState();
+        }
+    }
+
+    function autoDetectPhoneResolution() {
+        const dpr = window.devicePixelRatio || 1;
+        let w = Math.round(window.screen.width * dpr);
+        let h = Math.round(window.screen.height * dpr);
+        if (w > h) [w, h] = [h, w];
+        if (w > 0 && h > 0) {
+            const normH = Math.round(1080 * (h / w));
+            state.exportRes = { w: 1080, h: Math.max(1920, Math.min(2800, normH)), preset: 'custom' };
+            document.getElementById('desktop-ratio-select').value = 'custom';
+            document.getElementById('modal-ratio-select').value = 'custom';
+            document.getElementById('custom-res-inputs').classList.remove('hidden');
+            document.getElementById('export-custom-w').value = state.exportRes.w;
+            document.getElementById('export-custom-h').value = state.exportRes.h;
+            persistState();
+            showToast(`Detected ratio: ${state.exportRes.w}×${state.exportRes.h}`);
+        }
+    }
+
+    /**
+     * =========================================================================
+     * 3. Settings Modal & Simulation Override
+     * =========================================================================
+     */
+    function openSettingsModal() {
+        const t = TARGETS[state.activeTargetId];
+        document.getElementById('modal-target-label').textContent = t.name;
+        document.getElementById('modal-unit-label').textContent = t.unit;
+        document.getElementById('override-ip').value = state.override.ip.toFixed(2);
+        document.getElementById('override-conc').value = state.override.conc.toFixed(2);
+        document.getElementById('override-ep').value = state.override.ep.toFixed(3);
+        document.getElementById('set-lock-exact').checked = state.override.lockExact;
+        document.getElementById('set-blank-watermark').checked = state.showBlankWatermark;
+        document.getElementById('modal-ratio-select').value = state.exportRes.preset || '1080x2460';
+        document.getElementById('export-custom-w').value = state.exportRes.w;
+        document.getElementById('export-custom-h').value = state.exportRes.h;
+        document.getElementById('custom-res-inputs').classList.toggle('hidden', state.exportRes.preset !== 'custom');
+        setViewMode(state.viewMode);
+        document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+        document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function applySimulationOverride() {
+        const ip = parseFloat(document.getElementById('override-ip').value);
+        const conc = parseFloat(document.getElementById('override-conc').value);
+        const ep = parseFloat(document.getElementById('override-ep').value);
+        const lockExact = document.getElementById('set-lock-exact').checked;
+
+        if (!Number.isFinite(ip) || ip <= 0 || !Number.isFinite(conc) || conc <= 0 || !Number.isFinite(ep)) {
+            showToast('Please enter valid numeric values');
+            return;
+        }
+
+        const t = TARGETS[state.activeTargetId];
+        state.override = { lockExact, ip, conc, ep };
+        t.swv.peakE = ep;
+        t.defaultSampleIp = ip;
+        t.defaultSampleConc = conc;
+
+        // Ensure peakE lies within current scan window
+        if (ep < t.swv.startV + 0.02 || ep > t.swv.endV - 0.02) {
+            t.swv.startV = Number((ep - 0.15).toFixed(2));
+            t.swv.endV = Number((ep + 0.15).toFixed(2));
+            updateSwvParamsUI();
+        }
+
+        persistState();
+        closeSettingsModal();
+        if (state.viewMode === 'blank') setViewMode('tested');
+        else renderCompletedScanInstant();
+        if (state.activeTab === 'calibrate') renderCalChart();
+        showToast(`Updated: Ip ${ip.toFixed(2)} µA · ${conc.toFixed(2)} ${t.unit}`);
+    }
+
+    function resetToDefaultDemo() {
+        TARGETS = cloneDefaultTargets();
+        state.activeTargetId = USER_CONFIG.defaultTargetId || 'RF';
+        state.override = { lockExact: true, ip: 6.45, conc: 5.89, ep: 0.254 };
+        state.viewMode = 'tested';
+        state.showBlankWatermark = false;
+        state.exportRes = { w: 1080, h: 2460, preset: '1080x2460' };
+        document.getElementById('toggle-baseline').checked = false;
+        onRatioPresetChange('1080x2460');
+        renderTargetDropdowns();
+        selectTarget(state.activeTargetId, true);
+        persistState();
+        closeSettingsModal();
+        showToast('Reset to default (6.45 µA / 5.89 µM)');
+    }
+
+    /**
+     * =========================================================================
+     * 4. Target Selection, Dynamic Theme & SWV Parameter Management
+     * =========================================================================
+     */
+    function applyTargetTheme(t) {
+        const root = document.documentElement;
+        root.style.setProperty('--accent', t.theme.primary);
+        root.style.setProperty('--accent-2', t.theme.secondary);
+        root.style.setProperty('--accent-soft', t.theme.soft);
+        root.style.setProperty('--accent-border', t.theme.border);
+        root.style.setProperty('--accent-glow', t.theme.glow);
+    }
+
+    function renderTargetDropdowns() {
+        const detectSel = document.getElementById('target-dropdown');
+        const calSel = document.getElementById('cal-target-dropdown');
+        const histSel = document.getElementById('history-filter-select');
+        const keys = Object.keys(TARGETS);
+
+        const optionsHtml = keys.map(k => {
+            const item = TARGETS[k];
+            return `<option value="${item.id}">${escapeText(item.name)} — ${escapeText(item.fullName)}</option>`;
+        }).join('');
+
+        detectSel.innerHTML = optionsHtml;
+        calSel.innerHTML = optionsHtml;
+        detectSel.value = state.activeTargetId;
+        calSel.value = state.activeTargetId;
+
+        histSel.innerHTML = `<option value="ALL">All Targets (${state.history.length})</option>` +
+            keys.map(k => {
+                const item = TARGETS[k];
+                const cnt = state.history.filter(r => r.targetId === item.id).length;
+                return `<option value="${item.id}">${escapeText(item.name)} (${cnt})</option>`;
+            }).join('');
+        histSel.value = state.historyFilter;
+    }
+
+    function updateSwvParamsUI() {
+        const t = TARGETS[state.activeTargetId];
+        const s = t.swv;
+        document.getElementById('swv-params-text').textContent =
+            `${s.startV.toFixed(2)} to ${s.endV.toFixed(2)} V · Step ${s.stepMv} mV · ${s.ampMv} mV · ${s.freqHz} Hz`;
+
+        document.getElementById('swv-in-probe').value = s.probe || 'Fc';
+        document.getElementById('swv-in-startV').value = s.startV;
+        document.getElementById('swv-in-endV').value = s.endV;
+        document.getElementById('swv-in-stepMv').value = s.stepMv;
+        document.getElementById('swv-in-ampMv').value = s.ampMv;
+        document.getElementById('swv-in-freqHz').value = s.freqHz;
+        document.getElementById('swv-in-quietS').value = s.quietS;
+        document.getElementById('swv-in-peakE').value = s.peakE;
+        document.getElementById('swv-custom-peake-wrap').classList.toggle('hidden', s.probe !== 'Custom');
+    }
+
+    function selectTarget(id, keepOverride = false) {
+        if (!TARGETS[id]) return;
+        if (state.isScanning) stopScanTimer();
+
+        state.activeTargetId = id;
+        const t = TARGETS[id];
+        applyTargetTheme(t);
+
+        document.getElementById('target-dropdown').value = id;
+        document.getElementById('cal-target-dropdown').value = id;
+        document.getElementById('target-fullname-sub').textContent = t.fullName;
+        document.getElementById('active-target-badge').textContent = t.name;
+        updateSwvParamsUI();
+
+        if (!keepOverride && !state.override.lockExact) {
+            state.override.conc = t.defaultSampleConc || 5.89;
+            state.override.ip = evalCalibrationIp(t, state.override.conc);
+            state.override.ep = t.swv.peakE;
+        }
+
+        if (state.viewMode === 'blank') {
+            renderBlankStandbyUI();
+        } else {
+            renderCompletedScanInstant();
+        }
+        persistState();
+
+        if (state.activeTab === 'calibrate') {
+            syncCalibrateUI();
+            renderCalChart();
+        }
+    }
+
+    function toggleSwvParamsPanel() {
+        const panel = document.getElementById('swv-params-panel');
+        panel.classList.toggle('hidden');
+        requestAnimationFrame(() => renderSwvChart());
+    }
+
+    function onProbeSelectChange(probe) {
+        const customWrap = document.getElementById('swv-custom-peake-wrap');
+        if (probe === 'Fc') {
+            document.getElementById('swv-in-startV').value = 0.10;
+            document.getElementById('swv-in-endV').value = 0.40;
+            document.getElementById('swv-in-peakE').value = 0.254;
+            customWrap.classList.add('hidden');
+        } else if (probe === 'MB') {
+            document.getElementById('swv-in-startV').value = -0.50;
+            document.getElementById('swv-in-endV').value = -0.10;
+            document.getElementById('swv-in-peakE').value = -0.260;
+            customWrap.classList.add('hidden');
+        } else {
+            customWrap.classList.remove('hidden');
+        }
+    }
+
+    function applySwvParams() {
+        const t = TARGETS[state.activeTargetId];
+        const probe = document.getElementById('swv-in-probe').value;
+        let startV = parseFloat(document.getElementById('swv-in-startV').value);
+        let endV = parseFloat(document.getElementById('swv-in-endV').value);
+        const stepMv = Math.max(1, parseInt(document.getElementById('swv-in-stepMv').value, 10) || 2);
+        const ampMv = Math.max(5, parseInt(document.getElementById('swv-in-ampMv').value, 10) || 25);
+        const freqHz = Math.max(1, parseInt(document.getElementById('swv-in-freqHz').value, 10) || 25);
+        const quietS = Math.max(0, parseInt(document.getElementById('swv-in-quietS').value, 10) || 2);
+        let peakE = parseFloat(document.getElementById('swv-in-peakE').value);
+
+        if (!Number.isFinite(startV) || !Number.isFinite(endV) || Math.abs(endV - startV) < 0.05) {
+            showToast('Invalid potential window (min span 0.05 V)');
+            return;
+        }
+        if (startV > endV) [startV, endV] = [endV, startV];
+
+        if (probe === 'Fc') peakE = 0.254;
+        else if (probe === 'MB') peakE = -0.260;
+        if (!Number.isFinite(peakE) || peakE <= startV + 0.015 || peakE >= endV - 0.015) {
+            peakE = Number(((startV + endV) / 2).toFixed(3));
+        }
+
+        t.swv = { probe, startV, endV, stepMv, ampMv, freqHz, quietS, peakE };
+        state.override.ep = peakE;
+        updateSwvParamsUI();
+        document.getElementById('swv-params-panel').classList.add('hidden');
+        persistState();
+
+        if (state.viewMode === 'blank') renderBlankStandbyUI();
+        else renderCompletedScanInstant();
+        showToast('SWV parameters updated');
+    }
+
+    function resetSwvParams() {
+        const def = USER_CONFIG.targets[state.activeTargetId] || USER_CONFIG.targets.RF;
+        TARGETS[state.activeTargetId].swv = JSON.parse(JSON.stringify(def.swv));
+        state.override.ep = def.swv.peakE;
+        updateSwvParamsUI();
+        persistState();
+        if (state.viewMode === 'blank') renderBlankStandbyUI();
+        else renderCompletedScanInstant();
+        showToast('SWV parameters reset');
+    }
+
+    function onBaselineToggle() {
+        if (state.viewMode === 'tested' && state.scanData.length > 0) {
+            const baseOn = document.getElementById('toggle-baseline').checked;
+            const last = state.scanData[state.scanData.length - 1];
+            document.getElementById('live-i').textContent = (baseOn ? last.corrI : last.rawI).toFixed(2);
+        }
+        renderSwvChart();
+    }
+
+    /**
+     * =========================================================================
+     * 5. SWV Signal Generation, Animated Scan & Canvas Renderer
+     * =========================================================================
+     */
+    function computeNiceYAxis(maxVal) {
+        const targetMax = Math.max(1, maxVal * 1.22);
+        const rawStep = targetMax / 5;
+        const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+        const norm = rawStep / mag;
+        let step = 1 * mag;
+        if (norm > 5) step = 10 * mag;
+        else if (norm > 2) step = 5 * mag;
+        else if (norm > 1) step = 2 * mag;
+        const ySteps = Math.max(4, Math.ceil(targetMax / step));
+        return { yMax: step * ySteps, yStep: step, ySteps };
+    }
+
+    function generateSwvTrace() {
+        const t = TARGETS[state.activeTargetId];
+        const s = t.swv;
+        const span = Math.max(0.05, s.endV - s.startV);
+        const stepV = Math.max(0.001, s.stepMv / 1000);
+        const count = Math.min(400, Math.max(40, Math.round(span / stepV)));
+
+        let peakE = state.override.lockExact ? state.override.ep : s.peakE;
+        if (peakE <= s.startV + span * 0.08 || peakE >= s.endV - span * 0.08) {
+            peakE = s.startV + span * 0.51;
+        }
+
+        let targetIp = state.override.lockExact
+            ? state.override.ip
+            : Math.max(0.2, evalCalibrationIp(t, t.defaultSampleConc || 5.89) * (0.985 + Math.random() * 0.03));
+
+        const sigma = span * 0.115;
+        const pts = [];
+        let maxCorr = 0;
+
+        for (let i = 0; i <= count; i++) {
+            const frac = i / count;
+            const e = s.startV + span * frac;
+            const baseI = 0.56 + 0.28 * frac + 0.04 * Math.sin(frac * Math.PI);
+            const z = (e - peakE) / sigma;
+            const peakShape = Math.exp(-0.5 * z * z);
+            const ripple = state.override.lockExact
+                ? Math.sin(i * 1.7) * 0.014
+                : (Math.random() - 0.5) * 0.045;
+            const corrI = Math.max(0, targetIp * peakShape + ripple * (0.3 + 0.7 * (1 - peakShape)));
+            if (corrI > maxCorr) maxCorr = corrI;
+            pts.push({ e, baseI, corrI, rawI: baseI + corrI });
+        }
+
+        // Normalize exact peak height when locked for clean demo precision
+        if (state.override.lockExact && maxCorr > 0) {
+            const scale = targetIp / maxCorr;
+            for (const pt of pts) {
+                pt.corrI = Math.max(0, pt.corrI * scale);
+                pt.rawI = pt.baseI + pt.corrI;
+            }
+        }
+
+        let peakPt = pts[0];
+        for (const pt of pts) {
+            if (pt.corrI > peakPt.corrI) peakPt = pt;
+        }
+
+        const measuredIp = state.override.lockExact ? state.override.ip : peakPt.corrI;
+        const measuredEp = state.override.lockExact ? state.override.ep : peakPt.e;
+        const measuredConc = state.override.lockExact ? state.override.conc : solveCalibrationConc(t, measuredIp);
+
+        return {
+            pts,
+            measurement: {
+                ep: measuredEp,
+                ip: measuredIp,
+                concNum: measuredConc,
+                concValue: formatConcNumber(measuredConc),
+                unit: t.unit
+            }
+        };
+    }
+
+    function updateMeasurementKPIs(m) {
+        const t = TARGETS[state.activeTargetId];
+        document.getElementById('res-ep').textContent = formatEp(m.ep);
+        document.getElementById('res-ip').textContent = m.ip.toFixed(2);
+        document.getElementById('res-conc').textContent = `${m.concValue} ${m.unit}`;
+
+        const badge = document.getElementById('res-range-badge');
+        if (m.concNum < t.rangeMin) {
+            badge.textContent = `< LOD (${t.rangeMin} ${t.unit})`;
+            badge.classList.remove('hidden');
+        } else if (m.concNum > t.rangeMax) {
+            badge.textContent = `> Max (${t.rangeMax} ${t.unit})`;
+            badge.classList.remove('hidden');
+        } else {
+            badge.classList.add('hidden');
+        }
+        document.getElementById('btn-save-record').disabled = false;
+    }
+
+    function renderCompletedScanInstant() {
+        const { pts, measurement } = generateSwvTrace();
+        state.scanData = pts;
+        state.lastMeasurement = measurement;
+
+        const baseOn = document.getElementById('toggle-baseline').checked;
+        const last = pts[pts.length - 1];
+        document.getElementById('live-e').textContent = last.e.toFixed(3);
+        document.getElementById('live-i').textContent = (baseOn ? last.corrI : last.rawI).toFixed(2);
+
+        updateMeasurementKPIs(measurement);
+        renderSwvChart();
+    }
+
+    function stopScanTimer() {
+        if (state.scanTimer) {
+            clearInterval(state.scanTimer);
+            state.scanTimer = null;
+        }
+        state.isScanning = false;
+        const btn = document.getElementById('btn-start-scan');
+        const lbl = document.getElementById('btn-scan-label');
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.textContent = 'Start SWV Scan';
+    }
+
+    function startSwvScan() {
+        if (state.isScanning) return;
+        if (state.connection.mode === 'disconnected') {
+            showToast('Please connect a Bluetooth device first');
+            openConnectModal();
+            return;
+        }
+
+        if (state.viewMode === 'blank') {
+            state.viewMode = 'tested';
+            const bt = document.getElementById('btn-view-tested');
+            const bb = document.getElementById('btn-view-blank');
+            if (bt && bb) {
+                bt.className = 'btn-press px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-white';
+                bb.className = 'btn-press px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600';
+            }
+        }
+
+        state.isScanning = true;
+        const btn = document.getElementById('btn-start-scan');
+        const lbl = document.getElementById('btn-scan-label');
+        btn.disabled = true;
+        lbl.textContent = 'Scanning...';
+        document.getElementById('btn-save-record').disabled = true;
+
+        const { pts, measurement } = generateSwvTrace();
+        state.scanData = [];
+        state.lastMeasurement = null;
+
+        document.getElementById('res-ep').textContent = '--';
+        document.getElementById('res-ip').textContent = '--';
+        document.getElementById('res-conc').textContent = `-- ${measurement.unit}`;
+        document.getElementById('res-range-badge').classList.add('hidden');
+
+        let idx = 0;
+        const pointsPerTick = Math.max(2, Math.ceil(pts.length / 45));
+
+        state.scanTimer = setInterval(() => {
+            const nextEnd = Math.min(pts.length, idx + pointsPerTick);
+            for (let i = idx; i < nextEnd; i++) {
+                state.scanData.push(pts[i]);
+            }
+            idx = nextEnd;
+
+            const cur = state.scanData[state.scanData.length - 1];
+            const baseOn = document.getElementById('toggle-baseline').checked;
+            if (cur) {
+                document.getElementById('live-e').textContent = cur.e.toFixed(3);
+                document.getElementById('live-i').textContent = (baseOn ? cur.corrI : cur.rawI).toFixed(2);
+            }
+            renderSwvChart();
+
+            if (idx >= pts.length) {
+                stopScanTimer();
+                state.lastMeasurement = measurement;
+                updateMeasurementKPIs(measurement);
+                renderSwvChart();
+                showToast(`Scan complete · ${measurement.concValue} ${measurement.unit}`);
+            }
+        }, 28);
+    }
+
+    function renderSwvChart() {
+        const canvas = document.getElementById('swv-canvas');
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(220, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const t = TARGETS[state.activeTargetId];
+        const s = t.swv;
+        const isBlank = state.viewMode === 'blank';
+        const baseOn = document.getElementById('toggle-baseline').checked;
+        const gridColor = getCSSVar('--plot-grid');
+        const mutedColor = getCSSVar('--text-muted');
+        const cardBg = getCSSVar('--card-bg');
+        const pad = { top: 28, right: 16, bottom: 34, left: 40 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        let maxDataI = 0;
+        if (!isBlank) {
+            for (const pt of state.scanData) {
+                const v = baseOn ? pt.corrI : pt.rawI;
+                if (v > maxDataI) maxDataI = v;
+            }
+        }
+        if (maxDataI <= 0) maxDataI = 8.0;
+
+        const { yMax, yStep, ySteps } = computeNiceYAxis(maxDataI);
+        const xMin = s.startV;
+        const xMax = s.endV;
+        const mapX = (e) => pad.left + ((e - xMin) / (xMax - xMin || 1)) * plotW;
+        const mapY = (i) => pad.top + plotH - (i / yMax) * plotH;
+
+        // Grid & Ticks
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        ctx.fillStyle = mutedColor;
+        ctx.font = '500 9.5px "JetBrains Mono", monospace';
+
+        for (let i = 0; i <= ySteps; i++) {
+            const val = yStep * i;
+            const y = mapY(val);
+            ctx.beginPath();
+            ctx.moveTo(pad.left, y);
+            ctx.lineTo(pad.left + plotW, y);
+            ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(val.toFixed(1), pad.left - 6, y);
+        }
+
+        for (let i = 0; i <= 4; i++) {
+            const val = xMin + (xMax - xMin) * (i / 4);
+            const x = mapX(val);
+            ctx.beginPath();
+            ctx.moveTo(x, pad.top);
+            ctx.lineTo(x, pad.top + plotH);
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(val.toFixed(2), x, pad.top + plotH + 5);
+        }
+
+        // Axis Labels
+        ctx.fillStyle = mutedColor;
+        ctx.font = '600 9.5px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Current (µA)', 8, 8);
+
+        ctx.textAlign = 'center';
+        ctx.fillText('Potential (V vs. Ag/AgCl)', pad.left + plotW / 2, h - 12);
+
+        if (isBlank) {
+            if (state.showBlankWatermark) {
+                ctx.fillStyle = mutedColor;
+                ctx.globalAlpha = 0.55;
+                ctx.font = '500 11px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Ready to scan', pad.left + plotW / 2, pad.top + plotH / 2);
+                ctx.globalAlpha = 1;
+            }
+            return;
+        }
+
+        if (state.scanData.length < 2) return;
+
+        // Area Fill
+        const areaGrad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+        areaGrad.addColorStop(0, t.theme.glow);
+        areaGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.save();
+        ctx.beginPath();
+        state.scanData.forEach((pt, idx) => {
+            const x = mapX(pt.e);
+            const y = mapY(baseOn ? pt.corrI : pt.rawI);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(mapX(state.scanData[state.scanData.length - 1].e), pad.top + plotH);
+        ctx.lineTo(mapX(state.scanData[0].e), pad.top + plotH);
+        ctx.closePath();
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // Dashed Reference Curve (Baseline or Raw)
+        ctx.save();
+        ctx.strokeStyle = mutedColor;
+        ctx.globalAlpha = 0.55;
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        state.scanData.forEach((pt, idx) => {
+            const x = mapX(pt.e);
+            const y = mapY(baseOn ? pt.rawI : pt.baseI);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Main Signal Trace
+        ctx.save();
+        ctx.strokeStyle = t.theme.primary;
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        state.scanData.forEach((pt, idx) => {
+            const x = mapX(pt.e);
+            const y = mapY(baseOn ? pt.corrI : pt.rawI);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Peak Marker & Callout (after scan completes)
+        if (!state.isScanning && state.lastMeasurement) {
+            let peakPt = state.scanData[0];
+            for (const pt of state.scanData) {
+                if (pt.corrI > peakPt.corrI) peakPt = pt;
+            }
+            const px = mapX(peakPt.e);
+            const py = mapY(baseOn ? peakPt.corrI : peakPt.rawI);
+
+            ctx.save();
+            ctx.strokeStyle = t.theme.primary;
+            ctx.globalAlpha = 0.5;
+            ctx.setLineDash([3, 3]);
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px, pad.top + plotH);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = t.theme.primary;
+            ctx.stroke();
+
+            const label = `Ep ${formatEp(state.lastMeasurement.ep)}V · Ip ${state.lastMeasurement.ip.toFixed(2)}µA`;
+            ctx.font = '700 9.5px "JetBrains Mono", monospace';
+            const tw = ctx.measureText(label).width;
+            const lx = Math.max(pad.left + 4, Math.min(pad.left + plotW - tw - 10, px - tw / 2));
+            const ly = Math.max(pad.top - 4, py - 24);
+
+            roundRectPath(ctx, lx - 5, ly - 3, tw + 10, 17, 5);
+            ctx.fillStyle = cardBg;
+            ctx.globalAlpha = 0.94;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            ctx.fillStyle = t.theme.primary;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(label, lx, ly);
+        }
+    }
+
+    /**
+     * =========================================================================
+     * 6. Calibration Math Engine, Custom Formula & Curve Renderer
+     * =========================================================================
+     */
+    function compileCustomFormula(expr) {
+        if (!expr || typeof expr !== 'string') return null;
+        const cleaned = expr.trim();
+        if (!cleaned) return null;
+        // Whitelist characters only
+        if (/[^0-9a-zA-Z+\-*/^().,_\s]/.test(cleaned)) return null;
+
+        let jsExpr = cleaned
+            .replace(/\^/g, '**')
+            .replace(/\blog10\s*\(/gi, 'Math.log10(')
+            .replace(/\bln\s*\(/gi, 'Math.log(')
+            .replace(/\bsqrt\s*\(/gi, 'Math.sqrt(')
+            .replace(/\bexp\s*\(/gi, 'Math.exp(')
+            .replace(/\babs\s*\(/gi, 'Math.abs(')
+            .replace(/\bpow\s*\(/gi, 'Math.pow(')
+            .replace(/\bPI\b/gi, 'Math.PI')
+            .replace(/\bC\b/gi, '(C)');
+
+        try {
+            const fn = new Function('C', `return (${jsExpr});`);
+            const testVal = fn(1.0);
+            if (typeof testVal !== 'number' || !Number.isFinite(testVal)) return null;
+            return fn;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function evalCalibrationIp(target, conc) {
+        const cal = target.calibration;
+        const c = Math.max(1e-6, Number(conc) || 1);
+        if (cal.mode === 'linear') {
+            return cal.k * c + cal.b;
+        }
+        if (cal.mode === 'custom') {
+            const fn = compileCustomFormula(cal.customExpr);
+            if (fn) {
+                try {
+                    const res = fn(c);
+                    if (Number.isFinite(res)) return res;
+                } catch (e) {}
+            }
+        }
+        return cal.k * Math.log10(c) + cal.b;
+    }
+
+    function solveCalibrationConc(target, ip) {
+        const cal = target.calibration;
+        if (cal.mode === 'linear') {
+            return Math.max(1e-4, (ip - cal.b) / (cal.k || 1));
+        }
+        if (cal.mode === 'custom') {
+            const fn = compileCustomFormula(cal.customExpr);
+            if (fn) {
+                const loLog = Math.log10(Math.max(1e-5, target.rangeMin * 0.01));
+                const hiLog = Math.log10(Math.max(10, target.rangeMax * 100));
+                let bestC = target.defaultSampleConc || 1;
+                let bestErr = Infinity;
+                const samples = 240;
+                for (let i = 0; i <= samples; i++) {
+                    const c = Math.pow(10, loLog + (hiLog - loLog) * (i / samples));
+                    const val = fn(c);
+                    if (Number.isFinite(val)) {
+                        const err = Math.abs(val - ip);
+                        if (err < bestErr) {
+                            bestErr = err;
+                            bestC = c;
+                        }
+                    }
+                }
+                // Refine locally around bestC
+                let low = bestC * 0.85, high = bestC * 1.15;
+                for (let iter = 0; iter < 24; iter++) {
+                    const m1 = low + (high - low) / 3;
+                    const m2 = high - (high - low) / 3;
+                    const e1 = Math.abs(fn(m1) - ip);
+                    const e2 = Math.abs(fn(m2) - ip);
+                    if (e1 < e2) high = m2;
+                    else low = m1;
+                }
+                return Math.max(1e-5, (low + high) / 2);
+            }
+        }
+        const expVal = (ip - cal.b) / (cal.k || 1);
+        return Math.max(1e-5, Math.pow(10, Math.max(-6, Math.min(8, expVal))));
+    }
+
+    function syncCalibrateUI() {
+        const t = TARGETS[state.activeTargetId];
+        const cal = t.calibration;
+
+        document.getElementById('cal-unit-select').value = t.unit;
+        document.getElementById('cal-range-min').value = t.rangeMin;
+        document.getElementById('cal-range-max').value = t.rangeMax;
+        document.getElementById('cal-range-badge').textContent = `Linear Range: ${t.rangeMin} – ${t.rangeMax} ${t.unit}`;
+        document.getElementById('std-unit-header').textContent = t.unit;
+        document.getElementById('std-col-unit').textContent = t.unit;
+
+        const mLog = document.getElementById('mode-btn-log');
+        const mLin = document.getElementById('mode-btn-lin');
+        const mCus = document.getElementById('mode-btn-cus');
+        [
+            [mLog, cal.mode === 'log-linear'],
+            [mLin, cal.mode === 'linear'],
+            [mCus, cal.mode === 'custom']
+        ].forEach(([el, active]) => {
+            el.className = active
+                ? 'btn-press py-1.5 rounded-lg text-[11px] font-bold text-white bg-accent'
+                : 'btn-press py-1.5 rounded-lg text-[11px] font-semibold';
+            el.style.color = active ? '' : 'var(--text-secondary)';
+        });
+
+        document.getElementById('cal-kb-controls').classList.toggle('hidden', cal.mode === 'custom');
+        document.getElementById('cal-custom-controls').classList.toggle('hidden', cal.mode !== 'custom');
+
+        document.getElementById('cal-k-label').textContent =
+            cal.mode === 'linear' ? `Slope k (µA / ${t.unit})` : 'Slope k (µA / decade)';
+        document.getElementById('cal-axis-subtitle').textContent =
+            cal.mode === 'linear' ? `Ip (µA) vs. C (${t.unit})` : `Ip (µA) vs. log₁₀(C / ${t.unit})`;
+
+        document.getElementById('cal-k-num').value = Number(cal.k).toFixed(2);
+        document.getElementById('cal-k-slider').value = cal.k;
+        document.getElementById('cal-b-num').value = Number(cal.b).toFixed(3);
+        document.getElementById('cal-b-slider').value = cal.b;
+        document.getElementById('cal-custom-expr').value = cal.customExpr || '';
+        document.getElementById('cal-r2-badge').textContent = `R² = ${(cal.r2 || 0.998).toFixed(4)}`;
+
+        if (cal.mode === 'log-linear') {
+            const sign = cal.b >= 0 ? '+' : '-';
+            document.getElementById('cal-eq-text').textContent = `Ip = ${cal.k.toFixed(2)} · log₁₀(C) ${sign} ${Math.abs(cal.b).toFixed(2)}`;
+        } else if (cal.mode === 'linear') {
+            const sign = cal.b >= 0 ? '+' : '-';
+            document.getElementById('cal-eq-text').textContent = `Ip = ${cal.k.toFixed(3)} · C ${sign} ${Math.abs(cal.b).toFixed(2)}`;
+        } else {
+            document.getElementById('cal-eq-text').textContent = `Ip = ${cal.customExpr}`;
+        }
+
+        renderStdPointsTable();
+    }
+
+    function onRangeOrUnitChange() {
+        const t = TARGETS[state.activeTargetId];
+        const unit = document.getElementById('cal-unit-select').value;
+        const rMin = parseFloat(document.getElementById('cal-range-min').value);
+        const rMax = parseFloat(document.getElementById('cal-range-max').value);
+        t.unit = unit;
+        if (Number.isFinite(rMin) && rMin > 0) t.rangeMin = rMin;
+        if (Number.isFinite(rMax) && rMax > t.rangeMin) t.rangeMax = rMax;
+        syncCalibrateUI();
+        renderCalChart();
+        if (state.viewMode === 'tested' && state.lastMeasurement) {
+            state.lastMeasurement.unit = unit;
+            updateMeasurementKPIs(state.lastMeasurement);
+        }
+        persistState();
+    }
+
+    function setCalMode(mode) {
+        TARGETS[state.activeTargetId].calibration.mode = mode;
+        syncCalibrateUI();
+        renderCalChart();
+        persistState();
+    }
+
+    function updateCalParam(key, rawVal) {
+        const val = parseFloat(rawVal);
+        if (!Number.isFinite(val)) return;
+        const t = TARGETS[state.activeTargetId];
+        t.calibration[key] = val;
+        if (key === 'k') {
+            document.getElementById('cal-k-num').value = val;
+            document.getElementById('cal-k-slider').value = val;
+        } else {
+            document.getElementById('cal-b-num').value = val;
+            document.getElementById('cal-b-slider').value = val;
+        }
+        syncCalibrateUI();
+        renderCalChart();
+    }
+
+    function onCustomFormulaInput(val) {
+        const t = TARGETS[state.activeTargetId];
+        t.calibration.customExpr = val;
+        const status = document.getElementById('cal-formula-status');
+        const fn = compileCustomFormula(val);
+        if (fn) {
+            status.textContent = 'Valid formula · Live curve updated';
+            status.className = 'text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400';
+            document.getElementById('cal-eq-text').textContent = `Ip = ${val}`;
+            renderCalChart();
+        } else {
+            status.textContent = 'Invalid expression (use C as variable, e.g. 3.2*log10(C)+3.99)';
+            status.className = 'text-[10.5px] font-medium text-rose-500';
+        }
+    }
+
+    function toggleStdPointsTable() {
+        const panel = document.getElementById('std-points-panel');
+        const chev = document.getElementById('std-chevron');
+        panel.classList.toggle('hidden');
+        chev.style.transform = panel.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    }
+
+    function renderStdPointsTable() {
+        const t = TARGETS[state.activeTargetId];
+        const wrap = document.getElementById('std-points-rows');
+        const pts = t.calibration.stdPoints || [];
+        wrap.innerHTML = pts.map((pt, idx) => `
+            <div class="grid grid-cols-12 gap-1.5 items-center">
+                <input type="number" step="any" value="${pt.c}" onchange="updateStdPoint(${idx}, 'c', this.value)" class="col-span-5 lab-input font-mono-num px-2 py-1 text-[11.5px] font-semibold">
+                <input type="number" step="any" value="${pt.ip}" onchange="updateStdPoint(${idx}, 'ip', this.value)" class="col-span-5 lab-input font-mono-num px-2 py-1 text-[11.5px] font-semibold">
+                <button onclick="removeStdPoint(${idx})" class="col-span-2 btn-press py-1 rounded-lg text-[11px] font-bold text-rose-500 hover:bg-rose-500/10 text-center">×</button>
+            </div>
+        `).join('');
+    }
+
+    function updateStdPoint(idx, field, val) {
+        const num = parseFloat(val);
+        if (!Number.isFinite(num)) return;
+        const pts = TARGETS[state.activeTargetId].calibration.stdPoints;
+        if (pts[idx]) {
+            pts[idx][field] = num;
+            renderCalChart();
+        }
+    }
+
+    function addStdPoint() {
+        const pts = TARGETS[state.activeTargetId].calibration.stdPoints;
+        const last = pts[pts.length - 1] || { c: 1, ip: 4 };
+        pts.push({ c: Number((last.c * 2).toFixed(2)), ip: Number((last.ip + 1).toFixed(2)), err: 0.15 });
+        renderStdPointsTable();
+        renderCalChart();
+    }
+
+    function removeStdPoint(idx) {
+        const pts = TARGETS[state.activeTargetId].calibration.stdPoints;
+        if (pts.length <= 2) {
+            showToast('At least 2 standard points required');
+            return;
+        }
+        pts.splice(idx, 1);
+        renderStdPointsTable();
+        renderCalChart();
+    }
+
+    function autoFitStdPoints() {
+        const t = TARGETS[state.activeTargetId];
+        const cal = t.calibration;
+        const pts = (cal.stdPoints || []).filter(p => p.c > 0 && Number.isFinite(p.ip));
+        if (pts.length < 2) {
+            showToast('Need at least 2 valid points to fit');
+            return;
+        }
+        const useLinear = cal.mode === 'linear';
+        const xs = pts.map(p => (useLinear ? p.c : Math.log10(p.c)));
+        const ys = pts.map(p => p.ip);
+        const n = xs.length;
+        const meanX = xs.reduce((a, b) => a + b, 0) / n;
+        const meanY = ys.reduce((a, b) => a + b, 0) / n;
+
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) {
+            num += (xs[i] - meanX) * (ys[i] - meanY);
+            den += (xs[i] - meanX) * (xs[i] - meanX);
+        }
+        if (den === 0) return;
+        const k = num / den;
+        const b = meanY - k * meanX;
+
+        let ssRes = 0, ssTot = 0;
+        for (let i = 0; i < n; i++) {
+            const pred = k * xs[i] + b;
+            ssRes += Math.pow(ys[i] - pred, 2);
+            ssTot += Math.pow(ys[i] - meanY, 2);
+        }
+        const r2 = ssTot > 0 ? Math.max(0, 1 - ssRes / ssTot) : 1;
+
+        cal.k = Number(k.toFixed(4));
+        cal.b = Number(b.toFixed(4));
+        cal.r2 = Number(r2.toFixed(4));
+        if (cal.mode === 'custom') cal.mode = 'log-linear';
+
+        syncCalibrateUI();
+        renderCalChart();
+        persistState();
+        showToast(`Fitted: R² = ${cal.r2.toFixed(4)}`);
+    }
+
+    function saveCalibrationChanges() {
+        persistState();
+        if (state.viewMode === 'tested' && state.lastMeasurement && !state.override.lockExact) {
+            const t = TARGETS[state.activeTargetId];
+            const c = solveCalibrationConc(t, state.lastMeasurement.ip);
+            state.lastMeasurement.concNum = c;
+            state.lastMeasurement.concValue = formatConcNumber(c);
+            updateMeasurementKPIs(state.lastMeasurement);
+        }
+        showToast('Calibration saved');
+    }
+
+    function resetActiveTargetCalibration() {
+        const def = USER_CONFIG.targets[state.activeTargetId] || USER_CONFIG.targets.RF;
+        const t = TARGETS[state.activeTargetId];
+        t.calibration = JSON.parse(JSON.stringify(def.calibration));
+        t.unit = def.unit;
+        t.rangeMin = def.rangeMin;
+        t.rangeMax = def.rangeMax;
+        syncCalibrateUI();
+        renderCalChart();
+        persistState();
+        showToast(`${t.name} calibration reset`);
+    }
+
+    function renderCalChart() {
+        const canvas = document.getElementById('cal-canvas');
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(220, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const t = TARGETS[state.activeTargetId];
+        const cal = t.calibration;
+        const useLinear = cal.mode === 'linear';
+        const gridColor = getCSSVar('--plot-grid');
+        const mutedColor = getCSSVar('--text-muted');
+        const pad = { top: 22, right: 16, bottom: 32, left: 40 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        const xMin = useLinear ? 0 : Math.log10(Math.max(1e-5, t.rangeMin));
+        const xMax = useLinear ? t.rangeMax : Math.log10(Math.max(t.rangeMin * 10, t.rangeMax));
+
+        const curvePts = [];
+        let maxY = 1;
+        for (let i = 0; i <= 60; i++) {
+            const xv = xMin + (xMax - xMin) * (i / 60);
+            const c = useLinear ? Math.max(1e-5, xv) : Math.pow(10, xv);
+            const yv = evalCalibrationIp(t, c);
+            if (Number.isFinite(yv)) {
+                if (yv > maxY) maxY = yv;
+                curvePts.push({ x: xv, y: Math.max(0, yv) });
+            }
+        }
+        (cal.stdPoints || []).forEach(pt => {
+            if (pt.ip > maxY) maxY = pt.ip;
+        });
+
+        const { yMax, yStep, ySteps } = computeNiceYAxis(maxY);
+        const mapX = (x) => pad.left + ((x - xMin) / (xMax - xMin || 1)) * plotW;
+        const mapY = (y) => pad.top + plotH - (y / yMax) * plotH;
+
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        ctx.fillStyle = mutedColor;
+        ctx.font = '500 9.5px "JetBrains Mono", monospace';
+
+        for (let i = 0; i <= ySteps; i++) {
+            const val = yStep * i;
+            const y = mapY(val);
+            ctx.beginPath();
+            ctx.moveTo(pad.left, y);
+            ctx.lineTo(pad.left + plotW, y);
+            ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(val.toFixed(1), pad.left - 6, y);
+        }
+
+        for (let i = 0; i <= 4; i++) {
+            const val = xMin + (xMax - xMin) * (i / 4);
+            const x = mapX(val);
+            ctx.beginPath();
+            ctx.moveTo(x, pad.top);
+            ctx.lineTo(x, pad.top + plotH);
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(useLinear ? val.toFixed(0) : val.toFixed(1), x, pad.top + plotH + 5);
+        }
+
+        ctx.font = '600 9.5px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Ip (µA)', 8, 6);
+        ctx.textAlign = 'center';
+        ctx.fillText(useLinear ? `Concentration (${t.unit})` : `log₁₀(C / ${t.unit})`, pad.left + plotW / 2, h - 11);
+
+        // Regression Line
+        ctx.save();
+        ctx.strokeStyle = t.theme.primary;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        curvePts.forEach((pt, idx) => {
+            const x = mapX(pt.x), y = mapY(pt.y);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Standard Data Points with Error Bars
+        (cal.stdPoints || []).forEach(pt => {
+            if (pt.c <= 0) return;
+            const xv = useLinear ? pt.c : Math.log10(pt.c);
+            const px = mapX(xv), py = mapY(pt.ip);
+            if (px < pad.left - 4 || px > pad.left + plotW + 4) return;
+            const err = pt.err || 0.15;
+            ctx.strokeStyle = mutedColor;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(px, mapY(Math.max(0, pt.ip - err)));
+            ctx.lineTo(px, mapY(pt.ip + err));
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(px, py, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = t.theme.primary;
+            ctx.stroke();
+        });
+    }
+
+    /**
+     * =========================================================================
+     * 7. Pure Built-in High-Res Zero-Border Vector PNG Screenshot Exporter
+     *    Supports Tested (with curve) & Blank (no curve), any aspect ratio
+     *    (default 1080×2460 = 20.5:9), Light & Dark mode, 100% offline.
+     * =========================================================================
+     */
+    function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+    }
+
+    function drawExportGearIcon(ctx, cx, cy, rOuter, rInner, teeth) {
+        ctx.beginPath();
+        const step = (Math.PI * 2) / (teeth * 2);
+        for (let i = 0; i < teeth * 2; i++) {
+            const r = i % 2 === 0 ? rOuter : rInner;
+            const a = i * step - Math.PI / 2;
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, rInner * 0.48, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    function exportFullscreenPNG(exportMode = 'tested') {
+        const withCurve = exportMode !== 'blank';
+        const W = state.exportRes.w || 1080;
+        const H = state.exportRes.h || 2460;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        let tracePts = state.scanData;
+        if (withCurve && (!tracePts || tracePts.length < 2)) {
+            tracePts = generateSwvTrace().pts;
+        }
+
+        const dark = state.darkMode;
+        const t = TARGETS[state.activeTargetId];
+        const s = t.swv;
+        const baseOn = document.getElementById('toggle-baseline').checked;
+        const m = state.lastMeasurement || {
+            ep: state.override.ep,
+            ip: state.override.ip,
+            concValue: state.override.conc.toFixed(2),
+            unit: t.unit
+        };
+
+        const C = dark ? {
+            appBg: '#0B1220', cardBg: '#131C31', cardBorder: '#23314D', subtleBg: '#0F172A',
+            textPri: '#F1F5F9', textSec: '#CBD5E1', textMut: '#94A3B8',
+            plotBg: '#080E1C', plotGrid: '#1E293B', navBg: '#0F172A'
+        } : {
+            appBg: '#F1F5F9', cardBg: '#FFFFFF', cardBorder: '#DCE3EE', subtleBg: '#F6F8FC',
+            textPri: '#0F172A', textSec: '#475569', textMut: '#64748B',
+            plotBg: '#FAFBFD', plotGrid: '#E6ECF4', navBg: '#FFFFFF'
+        };
+
+        // 1. Solid Edge-to-Edge Background (ZERO borders, ZERO black bars)
+        ctx.fillStyle = C.appBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Top Header Banner
+        const headerH = 236;
+        const hGrad = ctx.createLinearGradient(0, 0, W, headerH);
+        hGrad.addColorStop(0, '#0F172A');
+        hGrad.addColorStop(1, '#1E293B');
+        ctx.fillStyle = hGrad;
+        ctx.fillRect(0, 0, W, headerH);
+
+        const glowGrad = ctx.createRadialGradient(W - 60, 40, 10, W - 60, 40, 260);
+        glowGrad.addColorStop(0, t.theme.glow);
+        glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(0, 0, W, headerH);
+
+        // Pulse App Icon
+        const iconX = 44, iconY = 86, iconS = 96;
+        const iGrad = ctx.createLinearGradient(iconX, iconY, iconX + iconS, iconY + iconS);
+        iGrad.addColorStop(0, t.theme.primary);
+        iGrad.addColorStop(1, t.theme.secondary);
+        roundRectPath(ctx, iconX, iconY, iconS, iconS, 24);
+        ctx.fillStyle = iGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(iconX + 16, iconY + 48);
+        ctx.lineTo(iconX + 30, iconY + 48);
+        ctx.lineTo(iconX + 41, iconY + 22);
+        ctx.lineTo(iconX + 55, iconY + 74);
+        ctx.lineTo(iconX + 67, iconY + 48);
+        ctx.lineTo(iconX + 80, iconY + 48);
+        ctx.stroke();
+
+        // Header Title & Subtitle
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 44px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('MIB-Monitor', 164, 90);
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.92)';
+        ctx.font = '500 27px Inter, sans-serif';
+        ctx.fillText('Portable Electrochemical Terminal', 164, 144);
+
+        // Header 3 Crisp Circular Glass Icons
+        const hIconY = 134;
+        [W - 252, W - 166, W - 80].forEach((cx, idx) => {
+            ctx.beginPath();
+            ctx.arc(cx, hIconY, 34, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.10)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (idx === 0) {
+                const b = 13, l = 6;
+                ctx.beginPath();
+                ctx.moveTo(cx - b, hIconY - b + l); ctx.lineTo(cx - b, hIconY - b); ctx.lineTo(cx - b + l, hIconY - b);
+                ctx.moveTo(cx + b - l, hIconY - b); ctx.lineTo(cx + b, hIconY - b); ctx.lineTo(cx + b, hIconY - b + l);
+                ctx.moveTo(cx - b, hIconY + b - l); ctx.lineTo(cx - b, hIconY + b); ctx.lineTo(cx - b + l, hIconY + b);
+                ctx.moveTo(cx + b - l, hIconY + b); ctx.lineTo(cx + b, hIconY + b); ctx.lineTo(cx + b, hIconY + b - l);
+                ctx.stroke();
+            } else if (idx === 1) {
+                if (!dark) {
+                    ctx.beginPath();
+                    ctx.arc(cx, hIconY, 12, 0.35 * Math.PI, 1.65 * Math.PI, false);
+                    ctx.arc(cx + 6, hIconY - 4, 10, 1.45 * Math.PI, 0.55 * Math.PI, true);
+                    ctx.closePath();
+                    ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(cx, hIconY, 7, 0, Math.PI * 2);
+                    ctx.stroke();
+                    for (let r = 0; r < 8; r++) {
+                        const a = (r * Math.PI) / 4;
+                        ctx.beginPath();
+                        ctx.moveTo(cx + Math.cos(a) * 11, hIconY + Math.sin(a) * 11);
+                        ctx.lineTo(cx + Math.cos(a) * 15, hIconY + Math.sin(a) * 15);
+                        ctx.stroke();
+                    }
+                }
+            } else {
+                drawExportGearIcon(ctx, cx, hIconY, 14.5, 10.5, 8);
+            }
+        });
+
+        const padX = 42;
+        const cardW = W - padX * 2;
+        const navH = 192;
+        const btH = 164;
+        const targetBlockH = 180;
+        const kpiH = 210;
+        const gapY = 38;
+        const topStartY = headerH + 38;
+        const kpiY = H - navH - kpiH - 36;
+        const swvY = topStartY + btH + gapY + targetBlockH + gapY;
+        const swvH = Math.max(980, kpiY - swvY - 36);
+
+        // 3. Bluetooth Status Card
+        let curY = topStartY;
+        roundRectPath(ctx, padX, curY, cardW, btH, 38);
+        ctx.fillStyle = C.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        roundRectPath(ctx, padX + 30, curY + 32, 100, 100, 26);
+        ctx.fillStyle = t.theme.soft;
+        ctx.fill();
+        ctx.strokeStyle = t.theme.primary;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(padX + 66, curY + 62);
+        ctx.lineTo(padX + 96, curY + 96);
+        ctx.lineTo(padX + 80, curY + 112);
+        ctx.lineTo(padX + 80, curY + 52);
+        ctx.lineTo(padX + 96, curY + 68);
+        ctx.lineTo(padX + 66, curY + 102);
+        ctx.stroke();
+
+        const isConn = state.connection.mode !== 'disconnected';
+        roundRectPath(ctx, padX + 154, curY + 40, 178, 44, 14);
+        ctx.fillStyle = isConn ? 'rgba(16, 185, 129, 0.16)' : 'rgba(148, 163, 184, 0.2)';
+        ctx.fill();
+        ctx.fillStyle = isConn ? '#059669' : C.textMut;
+        ctx.font = '700 25px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isConn ? 'Demo' : 'Disconnected', padX + 154 + 89, curY + 62);
+
+        ctx.fillStyle = C.textPri;
+        ctx.font = '700 34px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(isConn ? state.connection.deviceName : 'No Device', padX + 348, curY + 62);
+
+        ctx.fillStyle = C.textMut;
+        ctx.font = '500 27px JetBrains Mono, monospace';
+        ctx.fillText('Simulated SWV data', padX + 154, curY + 116);
+
+        roundRectPath(ctx, padX + cardW - 244, curY + 42, 214, 80, 24);
+        ctx.fillStyle = C.subtleBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = C.textPri;
+        ctx.font = '600 28px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isConn ? 'Disconnect' : 'Connect', padX + cardW - 137, curY + 82);
+
+        // 4. Target Section
+        curY = topStartY + btH + gapY;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = C.textSec;
+        ctx.font = '700 28px Inter, sans-serif';
+        ctx.fillText('TARGET', padX + 6, curY + 20);
+        ctx.fillStyle = C.textMut;
+        ctx.font = '500 28px Inter, sans-serif';
+        ctx.fillText(t.fullName, padX + 144, curY + 20);
+
+        roundRectPath(ctx, padX + cardW - 146, curY - 4, 146, 52, 16);
+        ctx.fillStyle = t.theme.soft;
+        ctx.fill();
+        ctx.fillStyle = t.theme.primary;
+        ctx.font = '700 26px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('+ Add', padX + cardW - 73, curY + 22);
+
+        curY += 66;
+        roundRectPath(ctx, padX, curY, cardW, 114, 30);
+        ctx.fillStyle = C.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(padX + 46, curY + 57, 13, 0, Math.PI * 2);
+        ctx.fillStyle = t.theme.primary;
+        ctx.fill();
+
+        ctx.fillStyle = C.textPri;
+        ctx.font = '600 34px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${t.name} — ${t.fullName}`, padX + 80, curY + 58);
+
+        ctx.strokeStyle = C.textMut;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(padX + cardW - 58, curY + 50);
+        ctx.lineTo(padX + cardW - 44, curY + 64);
+        ctx.lineTo(padX + cardW - 30, curY + 50);
+        ctx.stroke();
+
+        // 5. SWV Voltammogram Card
+        curY = swvY;
+        roundRectPath(ctx, padX, curY, cardW, swvH, 40);
+        ctx.fillStyle = C.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.save();
+        roundRectPath(ctx, padX, curY, cardW, swvH, 40);
+        ctx.clip();
+        ctx.fillStyle = t.theme.primary;
+        ctx.fillRect(padX, curY, cardW, 9);
+        ctx.restore();
+
+        ctx.fillStyle = C.textPri;
+        ctx.font = '700 38px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('SWV Voltammogram', padX + 36, curY + 38);
+
+        const pillX = padX + 412;
+        ctx.font = '700 25px Inter, sans-serif';
+        const pillW = Math.max(130, ctx.measureText(t.name).width + 38);
+        roundRectPath(ctx, pillX, curY + 36, pillW, 44, 14);
+        ctx.fillStyle = t.theme.soft;
+        ctx.fill();
+        ctx.fillStyle = t.theme.primary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t.name, pillX + pillW / 2, curY + 58);
+
+        ctx.fillStyle = C.textMut;
+        ctx.font = '500 25px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`${s.startV.toFixed(2)} to ${s.endV.toFixed(2)} V · Step ${s.stepMv} mV · ${s.ampMv} mV · ${s.freqHz} Hz`, padX + 36, curY + 94);
+
+        const pBtnX = padX + cardW - 266, pBtnY = curY + 34, pBtnW = 232, pBtnH = 72;
+        roundRectPath(ctx, pBtnX, pBtnY, pBtnW, pBtnH, 22);
+        ctx.fillStyle = C.subtleBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.strokeStyle = t.theme.primary;
+        ctx.lineWidth = 3.2;
+        const slX = pBtnX + 26, slY = pBtnY + 24;
+        [0, 10, 20].forEach((dx, i) => {
+            ctx.beginPath(); ctx.moveTo(slX + dx, slY); ctx.lineTo(slX + dx, slY + 24); ctx.stroke();
+            ctx.beginPath(); ctx.arc(slX + dx, slY + (i === 1 ? 16 : 8), 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = t.theme.primary; ctx.fill();
+        });
+        ctx.fillStyle = C.textPri;
+        ctx.font = '700 25px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SWV Params', pBtnX + 60, pBtnY + 36);
+
+        // Live Readout + Baseline Strip
+        const stripY = curY + 148;
+        roundRectPath(ctx, padX + 34, stripY, cardW - 68, 84, 24);
+        ctx.fillStyle = C.subtleBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const lastPt = (tracePts && tracePts.length) ? tracePts[tracePts.length - 1] : { e: s.endV, rawI: 0.86, corrI: 0.00 };
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '500 28px JetBrains Mono, monospace';
+        ctx.fillStyle = C.textMut;
+        ctx.fillText('E: ', padX + 64, stripY + 42);
+        ctx.fillStyle = C.textPri;
+        ctx.font = '700 28px JetBrains Mono, monospace';
+        ctx.fillText(withCurve ? `${lastPt.e.toFixed(3)} V` : '-- V', padX + 106, stripY + 42);
+
+        ctx.font = '500 28px JetBrains Mono, monospace';
+        ctx.fillStyle = C.textMut;
+        ctx.fillText('I: ', padX + 296, stripY + 42);
+        ctx.fillStyle = C.textPri;
+        ctx.font = '700 28px JetBrains Mono, monospace';
+        ctx.fillText(withCurve ? `${(baseOn ? lastPt.corrI : lastPt.rawI).toFixed(2)} µA` : '-- µA', padX + 338, stripY + 42);
+
+        ctx.fillStyle = C.textSec;
+        ctx.font = '600 27px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Baseline', padX + cardW - 154, stripY + 42);
+        roundRectPath(ctx, padX + cardW - 134, stripY + 20, 82, 44, 22);
+        ctx.fillStyle = baseOn ? t.theme.primary : '#CBD5E1';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(baseOn ? padX + cardW - 74 : padX + cardW - 112, stripY + 42, 17, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+
+        // Plot Area
+        const btnH = 104;
+        const btnY = curY + swvH - btnH - 36;
+        const plotBoxX = padX + 34;
+        const plotBoxY = curY + 258;
+        const plotBoxW = cardW - 68;
+        const plotBoxH = btnY - plotBoxY - 30;
+        roundRectPath(ctx, plotBoxX, plotBoxY, plotBoxW, plotBoxH, 26);
+        ctx.fillStyle = C.plotBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        const pPad = { top: 76, right: 42, bottom: 92, left: 102 };
+        const pW = plotBoxW - pPad.left - pPad.right;
+        const pH = plotBoxH - pPad.top - pPad.bottom;
+        const pX0 = plotBoxX + pPad.left, pY0 = plotBoxY + pPad.top;
+
+        let maxI = 0;
+        if (withCurve && tracePts) {
+            for (const pt of tracePts) {
+                const v = baseOn ? pt.corrI : pt.rawI;
+                if (v > maxI) maxI = v;
+            }
+        }
+        if (maxI <= 0) maxI = 8.0;
+        const { yMax, yStep, ySteps } = computeNiceYAxis(maxI);
+        const xMin = s.startV, xMax = s.endV;
+        const mx = (e) => pX0 + ((e - xMin) / (xMax - xMin || 1)) * pW;
+        const my = (i) => pY0 + pH - (i / yMax) * pH;
+
+        ctx.strokeStyle = C.plotGrid;
+        ctx.lineWidth = 2;
+        ctx.font = '500 24px JetBrains Mono, monospace';
+        ctx.fillStyle = C.textMut;
+
+        for (let i = 0; i <= ySteps; i++) {
+            const val = yStep * i;
+            const y = my(val);
+            ctx.beginPath(); ctx.moveTo(pX0, y); ctx.lineTo(pX0 + pW, y); ctx.stroke();
+            ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+            ctx.fillText(val.toFixed(1), pX0 - 16, y);
+        }
+        for (let i = 0; i <= 4; i++) {
+            const val = xMin + (xMax - xMin) * (i / 4);
+            const x = mx(val);
+            ctx.beginPath(); ctx.moveTo(x, pY0); ctx.lineTo(x, pY0 + pH); ctx.stroke();
+            ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+            ctx.fillText(val.toFixed(2), x, pY0 + pH + 14);
+        }
+
+        ctx.fillStyle = C.textMut;
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillText('Current (µA)', plotBoxX + 20, plotBoxY + 18);
+        ctx.textAlign = 'center';
+        ctx.fillText('Potential (V vs. Ag/AgCl)', pX0 + pW / 2, plotBoxY + plotBoxH - 36);
+
+        if (withCurve && tracePts && tracePts.length > 1) {
+            const aGrad = ctx.createLinearGradient(0, pY0, 0, pY0 + pH);
+            aGrad.addColorStop(0, t.theme.glow);
+            aGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.save();
+            ctx.beginPath();
+            tracePts.forEach((pt, idx) => {
+                const x = mx(pt.e), y = my(baseOn ? pt.corrI : pt.rawI);
+                if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.lineTo(mx(tracePts[tracePts.length - 1].e), pY0 + pH);
+            ctx.lineTo(mx(tracePts[0].e), pY0 + pH);
+            ctx.closePath();
+            ctx.fillStyle = aGrad;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = C.textMut;
+            ctx.globalAlpha = 0.58;
+            ctx.setLineDash([10, 8]);
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            tracePts.forEach((pt, idx) => {
+                const x = mx(pt.e), y = my(baseOn ? pt.rawI : pt.baseI);
+                if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = t.theme.primary;
+            ctx.lineWidth = 6.5;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            tracePts.forEach((pt, idx) => {
+                const x = mx(pt.e), y = my(baseOn ? pt.corrI : pt.rawI);
+                if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            ctx.restore();
+
+            let peakPt = tracePts[0];
+            for (const pt of tracePts) if (pt.corrI > peakPt.corrI) peakPt = pt;
+            const px = mx(peakPt.e), py = my(baseOn ? peakPt.corrI : peakPt.rawI);
+
+            ctx.save();
+            ctx.strokeStyle = t.theme.primary;
+            ctx.globalAlpha = 0.55;
+            ctx.setLineDash([8, 8]);
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, pY0 + pH); ctx.stroke();
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(px, py, 12, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = t.theme.primary;
+            ctx.stroke();
+
+            const callout = `Ep ${formatEp(m.ep)}V · Ip ${m.ip.toFixed(2)}µA`;
+            ctx.font = '700 25px JetBrains Mono, monospace';
+            const cw = ctx.measureText(callout).width;
+            const lx = Math.max(pX0 + 10, Math.min(pX0 + pW - cw - 10, px - cw / 2));
+            const ly = Math.max(pY0 - 8, py - 62);
+            roundRectPath(ctx, lx - 14, ly - 8, cw + 28, 42, 10);
+            ctx.fillStyle = dark ? 'rgba(15,23,42,0.92)' : 'rgba(255,255,255,0.96)';
+            ctx.fill();
+            ctx.fillStyle = t.theme.primary;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(callout, lx, ly);
+        } else if (!withCurve && state.showBlankWatermark) {
+            ctx.fillStyle = C.textMut;
+            ctx.globalAlpha = 0.5;
+            ctx.font = '500 30px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Ready to scan', pX0 + pW / 2, pY0 + pH / 2);
+            ctx.globalAlpha = 1;
+        }
+
+        // Action Buttons inside SWV Card
+        const startW = Math.round((cardW - 68 - 22) * 0.6);
+        const saveW = (cardW - 68 - 22) - startW;
+
+        const bGrad = ctx.createLinearGradient(padX + 34, btnY, padX + 34 + startW, btnY + btnH);
+        bGrad.addColorStop(0, t.theme.primary);
+        bGrad.addColorStop(1, t.theme.secondary);
+        roundRectPath(ctx, padX + 34, btnY, startW, btnH, 28);
+        ctx.fillStyle = bGrad;
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 34px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('▶  Start SWV Scan', padX + 34 + startW / 2, btnY + btnH / 2);
+
+        roundRectPath(ctx, padX + 34 + startW + 22, btnY, saveW, btnH, 28);
+        ctx.fillStyle = C.subtleBg;
+        ctx.fill();
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = withCurve ? C.textPri : C.textMut;
+        ctx.font = '600 34px Inter, sans-serif';
+        ctx.fillText('✓  Save Result', padX + 34 + startW + 22 + saveW / 2, btnY + btnH / 2);
+
+        // 6. Three Metric KPI Cards
+        const gap = 24;
+        const kpiW = (cardW - gap * 2) / 3;
+        const kpis = withCurve ? [
+            { label: 'PEAK E (EP)', val: `${formatEp(m.ep)}`, unit: 'V', accent: false },
+            { label: 'PEAK I (IP)', val: `${m.ip.toFixed(2)}`, unit: 'µA', accent: false },
+            { label: 'CONC. (C)',   val: `${m.concValue} ${m.unit}`, unit: '', accent: true }
+        ] : [
+            { label: 'PEAK E (EP)', val: '--', unit: 'V', accent: false },
+            { label: 'PEAK I (IP)', val: '--', unit: 'µA', accent: false },
+            { label: 'CONC. (C)',   val: `-- ${t.unit}`, unit: '', accent: true }
+        ];
+
+        kpis.forEach((k, idx) => {
+            const x = padX + idx * (kpiW + gap);
+            roundRectPath(ctx, x, kpiY, kpiW, kpiH, 36);
+            ctx.fillStyle = k.accent ? t.theme.soft : C.cardBg;
+            ctx.fill();
+            ctx.strokeStyle = k.accent ? t.theme.border : C.cardBorder;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.save();
+            roundRectPath(ctx, x, kpiY, kpiW, kpiH, 36);
+            ctx.clip();
+            ctx.fillStyle = idx === 1 ? t.theme.secondary : t.theme.primary;
+            ctx.fillRect(x, kpiY, kpiW, 8);
+            ctx.restore();
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = k.accent ? t.theme.primary : C.textMut;
+            ctx.font = '700 25px Inter, sans-serif';
+            ctx.fillText(k.label, x + kpiW / 2, kpiY + 66);
+
+            ctx.fillStyle = k.accent ? t.theme.primary : C.textPri;
+            ctx.font = '700 42px JetBrains Mono, monospace';
+            if (k.unit) {
+                const vW = ctx.measureText(k.val).width;
+                ctx.font = '500 28px JetBrains Mono, monospace';
+                const uW = ctx.measureText(' ' + k.unit).width;
+                const startX = x + kpiW / 2 - (vW + uW) / 2;
+                ctx.textAlign = 'left';
+                ctx.font = '700 42px JetBrains Mono, monospace';
+                ctx.fillText(k.val, startX, kpiY + 136);
+                ctx.fillStyle = C.textMut;
+                ctx.font = '500 28px JetBrains Mono, monospace';
+                ctx.fillText(' ' + k.unit, startX + vW, kpiY + 140);
+            } else {
+                ctx.fillText(k.val, x + kpiW / 2, kpiY + 136);
+            }
+        });
+
+        // 7. Bottom Navigation Bar
+        const navY = H - navH;
+        ctx.fillStyle = C.navBg;
+        ctx.fillRect(0, navY, W, navH);
+        ctx.strokeStyle = C.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, navY); ctx.lineTo(W, navY); ctx.stroke();
+
+        const tabs = [
+            { name: 'Detect', active: true },
+            { name: 'Calibrate', active: false },
+            { name: 'History', active: false }
+        ];
+        tabs.forEach((tab, idx) => {
+            const cx = (W / 3) * idx + W / 6;
+            const color = tab.active ? t.theme.primary : C.textMut;
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (idx === 0) {
+                ctx.strokeRect(cx - 24, navY + 60, 12, 26);
+                ctx.strokeRect(cx - 6, navY + 46, 12, 40);
+                ctx.strokeRect(cx + 12, navY + 34, 12, 52);
+            } else if (idx === 1) {
+                ctx.strokeRect(cx - 24, navY + 38, 48, 40);
+                ctx.beginPath();
+                ctx.moveTo(cx - 14, navY + 66);
+                ctx.lineTo(cx - 4, navY + 54);
+                ctx.lineTo(cx + 6, navY + 62);
+                ctx.lineTo(cx + 16, navY + 48);
+                ctx.stroke();
+            } else {
+                ctx.strokeRect(cx - 20, navY + 38, 40, 48);
+                ctx.beginPath();
+                ctx.moveTo(cx - 10, navY + 56); ctx.lineTo(cx + 10, navY + 56);
+                ctx.moveTo(cx - 10, navY + 70); ctx.lineTo(cx + 10, navY + 70);
+                ctx.stroke();
+            }
+
+            ctx.font = tab.active ? '700 28px Inter, sans-serif' : '500 28px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(tab.name, cx, navY + 102);
+        });
+
+        const link = document.createElement('a');
+        link.download = withCurve
+            ? `MIB-Monitor_Tested_${m.ip.toFixed(2)}uA_${m.concValue}uM_${W}x${H}.png`
+            : `MIB-Monitor_Blank_${W}x${H}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(withCurve ? `Exported Tested PNG (${W}×${H})` : `Exported Blank PNG (${W}×${H})`);
+    }
+
+    /**
+     * =========================================================================
+     * 8. Navigation, History Records & CSV Export
+     * =========================================================================
+     */
+    function switchTab(tab) {
+        state.activeTab = tab;
+        const tabs = ['detect', 'calibrate', 'history'];
+        tabs.forEach(t => {
+            const sec = document.getElementById(`tab-${t}`);
+            const nav = document.getElementById(`nav-${t}`);
+            const isActive = t === tab;
+            if (sec) sec.classList.toggle('hidden', !isActive);
+            if (nav) {
+                nav.classList.toggle('text-accent', isActive);
+                nav.style.color = isActive ? '' : 'var(--text-muted)';
+                const span = nav.querySelector('span');
+                if (span) {
+                    span.classList.toggle('font-bold', isActive);
+                    span.classList.toggle('font-medium', !isActive);
+                }
+            }
+        });
+
+        requestAnimationFrame(() => {
+            if (tab === 'detect') renderSwvChart();
+            if (tab === 'calibrate') {
+                syncCalibrateUI();
+                renderCalChart();
+            }
+            if (tab === 'history') renderHistory();
+        });
+    }
+
+    function saveCurrentRecord() {
+        if (!state.lastMeasurement || state.viewMode === 'blank') {
+            showToast('Run a scan before saving');
+            return;
+        }
+        const t = TARGETS[state.activeTargetId];
+        const m = state.lastMeasurement;
+        const now = new Date();
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const ts = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+
+        state.history.unshift({
+            id: 'rec-' + Date.now(),
+            targetId: t.id,
+            targetName: t.name,
+            ep: m.ep,
+            ip: m.ip,
+            concValue: m.concValue,
+            unit: m.unit,
+            timestamp: ts,
+            device: state.connection.deviceName || 'HC-05'
+        });
+
+        renderTargetDropdowns();
+        persistState();
+        showToast(`Saved ${t.name} (${m.concValue} ${m.unit})`);
+    }
+
+    function setHistoryFilter(val) {
+        state.historyFilter = val;
+        renderHistory();
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('history-list');
+        const filtered = state.historyFilter === 'ALL'
+            ? state.history
+            : state.history.filter(r => r.targetId === state.historyFilter);
+
+        document.getElementById('stat-total-scans').textContent = state.history.length;
+        document.getElementById('stat-filtered-scans').textContent = filtered.length;
+
+        if (filtered.length === 0) {
+            list.innerHTML = `
+                <div class="lab-card p-6 text-center space-y-1">
+                    <div class="text-[13px] font-semibold" style="color: var(--text-secondary);">No saved measurements</div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">Complete an SWV scan and tap Save Result</div>
+                </div>
+            `;
+            return;
+        }
+
+        list.innerHTML = filtered.map(rec => {
+            const target = TARGETS[rec.targetId];
+            const color = target ? target.theme.primary : '#D97706';
+            const soft = target ? target.theme.soft : 'rgba(217, 119, 6, 0.12)';
+            return `
+                <div class="lab-card p-3 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0 space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold" style="background:${soft}; color:${color};">${escapeText(rec.targetName)}</span>
+                            <span class="font-mono-num text-[13.5px] font-bold" style="color: var(--text-primary);">${rec.concValue} ${rec.unit}</span>
+                        </div>
+                        <div class="font-mono-num text-[10.5px]" style="color: var(--text-muted);">
+                            Ep ${formatEp(rec.ep)} V · Ip ${Number(rec.ip).toFixed(2)} µA · ${escapeText(rec.device)} · Demo
+                        </div>
+                        <div class="text-[10px]" style="color: var(--text-muted);">${rec.timestamp}</div>
+                    </div>
+                    <button onclick="deleteHistoryItem('${rec.id}')" class="btn-press shrink-0 p-2 rounded-xl subtle-box hover:text-rose-500" style="color: var(--text-muted);" title="Delete">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function deleteHistoryItem(id) {
+        state.history = state.history.filter(r => r.id !== id);
+        renderTargetDropdowns();
+        renderHistory();
+        persistState();
+        showToast('Record deleted');
+    }
+
+    function clearAllHistory() {
+        if (state.history.length === 0) {
+            showToast('History is already empty');
+            return;
+        }
+        if (!state.clearHistoryArmed) {
+            state.clearHistoryArmed = true;
+            showToast('Tap Clear again to remove all records');
+            setTimeout(() => { state.clearHistoryArmed = false; }, 3000);
+            return;
+        }
+        state.clearHistoryArmed = false;
+        state.history = [];
+        renderTargetDropdowns();
+        renderHistory();
+        persistState();
+        showToast('All history cleared');
+    }
+
+    function exportHistoryCSV() {
+        if (state.history.length === 0) {
+            showToast('No records to export');
+            return;
+        }
+        const rows = [['Timestamp', 'Target', 'Peak_E_V', 'Peak_I_uA', 'Concentration', 'Unit', 'Device', 'Source']];
+        state.history.forEach(r => {
+            rows.push([r.timestamp, r.targetName, Number(r.ep).toFixed(3), Number(r.ip).toFixed(2), r.concValue, r.unit, r.device, 'Simulation']);
+        });
+        const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `MIB-Monitor_History_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Exported history CSV');
+    }
+
+    /**
+     * =========================================================================
+     * 9. Bluetooth Connection & Custom Target Creation Modals
+     * =========================================================================
+     */
+    function updateConnectionUI() {
+        const isConn = state.connection.mode !== 'disconnected';
+        const badge = document.getElementById('conn-status-badge');
+        const nameEl = document.getElementById('conn-device-name');
+        const metaEl = document.getElementById('conn-meta');
+        const btn = document.getElementById('btn-conn-action');
+        const iconBox = document.getElementById('conn-icon-box');
+
+        if (isConn) {
+            badge.textContent = state.connection.mode === 'virtual' ? 'Demo' : 'BLE';
+            badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0';
+            nameEl.textContent = state.connection.deviceName;
+            metaEl.textContent = 'Simulated SWV data';
+            btn.textContent = 'Disconnect';
+            iconBox.style.color = 'var(--accent)';
+            iconBox.style.backgroundColor = 'var(--accent-soft)';
+        } else {
+            badge.textContent = 'Disconnected';
+            badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-500/15 text-slate-500 shrink-0';
+            nameEl.textContent = 'No Device';
+            metaEl.textContent = 'Tap Connect · Demo or BLE';
+            btn.textContent = 'Connect';
+            iconBox.style.color = 'var(--text-muted)';
+            iconBox.style.backgroundColor = 'var(--subtle-bg)';
+        }
+    }
+
+    function handleConnButton() {
+        if (state.connection.mode !== 'disconnected') {
+            if (state.connection.bleDevice && state.connection.bleDevice.gatt && state.connection.bleDevice.gatt.connected) {
+                try { state.connection.bleDevice.gatt.disconnect(); } catch (e) {}
+            }
+            state.connection.mode = 'disconnected';
+            state.connection.bleDevice = null;
+            state.connection.bleChar = null;
+            updateConnectionUI();
+            showToast('Bluetooth disconnected');
+        } else {
+            openConnectModal();
+        }
+    }
+
+    function openConnectModal() {
+        document.getElementById('ble-feedback-box').classList.add('hidden');
+        document.getElementById('connect-modal').classList.remove('hidden');
+    }
+
+    function closeConnectModal() {
+        document.getElementById('connect-modal').classList.add('hidden');
+    }
+
+    function switchConnectModalTab(tab) {
+        const isVirt = tab === 'virtual';
+        document.getElementById('panel-conn-virtual').classList.toggle('hidden', !isVirt);
+        document.getElementById('panel-conn-ble').classList.toggle('hidden', isVirt);
+
+        const bv = document.getElementById('modal-tab-virtual');
+        const bb = document.getElementById('modal-tab-ble');
+        bv.className = isVirt ? 'btn-press py-1.5 rounded-lg text-[12px] font-bold text-white bg-accent' : 'btn-press py-1.5 rounded-lg text-[12px] font-semibold';
+        bv.style.color = isVirt ? '' : 'var(--text-secondary)';
+        bb.className = !isVirt ? 'btn-press py-1.5 rounded-lg text-[12px] font-bold text-white bg-accent' : 'btn-press py-1.5 rounded-lg text-[12px] font-semibold';
+        bb.style.color = !isVirt ? '' : 'var(--text-secondary)';
+    }
+
+    function connectVirtualDevice(name, rssi, bat) {
+        state.connection.mode = 'virtual';
+        state.connection.deviceName = name;
+        state.connection.rssi = rssi;
+        state.connection.battery = bat;
+        updateConnectionUI();
+        closeConnectModal();
+        showToast(`Demo: ${name}`);
+    }
+
+    async function scanRealWebBluetooth() {
+        const fb = document.getElementById('ble-feedback-box');
+        if (!navigator.bluetooth) {
+            fb.textContent = 'Web Bluetooth is unavailable in this browser. Use Android Chrome or Edge over HTTPS, or pair via Demo Modules.';
+            fb.classList.remove('hidden');
+            return;
+        }
+        let device;
+        try {
+            const serviceUuid = document.getElementById('ble-service-uuid').value.trim();
+            const charUuid = document.getElementById('ble-char-uuid').value.trim();
+            fb.textContent = 'Scanning nearby BLE devices...';
+            fb.classList.remove('hidden');
+
+            device = await navigator.bluetooth.requestDevice({
+                acceptAllDevices: true,
+                optionalServices: [serviceUuid]
+            });
+            const server = await device.gatt.connect();
+            const service = await server.getPrimaryService(serviceUuid);
+            const char = await service.getCharacteristic(charUuid);
+
+            state.connection.mode = 'ble';
+            state.connection.deviceName = device.name || 'BLE device';
+            device.addEventListener('gattserverdisconnected', () => {
+                if (state.connection.bleDevice !== device) return;
+                Object.assign(state.connection, {mode:'disconnected',bleDevice:null,bleChar:null});
+                updateConnectionUI();
+                showToast('BLE disconnected');
+            }, {once:true});
+            state.connection.rssi = null;
+            state.connection.battery = null;
+            state.connection.bleDevice = device;
+            state.connection.bleChar = char;
+
+            updateConnectionUI();
+            closeConnectModal();
+            showToast(`BLE connected: ${state.connection.deviceName}`);
+        } catch (err) {
+            if (device?.gatt?.connected) device.gatt.disconnect();
+            fb.textContent = `BLE connection canceled or failed: ${err.message || err}`;
+            fb.classList.remove('hidden');
+        }
+    }
+
+    function renderCustomColorPicker() {
+        const wrap = document.getElementById('custom-color-picker');
+        wrap.innerHTML = COLOR_PALETTES.map((p, idx) => `
+            <button type="button" onclick="selectCustomColor(${idx})" class="w-7 h-7 rounded-full transition-transform ${idx === state.selectedCustomColorIdx ? 'scale-110 ring-2 ring-offset-2 ring-slate-400' : ''}" style="background: linear-gradient(135deg, ${p.primary}, ${p.secondary});"></button>
+        `).join('');
+    }
+
+    function selectCustomColor(idx) {
+        state.selectedCustomColorIdx = idx;
+        renderCustomColorPicker();
+    }
+
+    function openCustomTargetModal() {
+        renderCustomColorPicker();
+        document.getElementById('custom-target-modal').classList.remove('hidden');
+    }
+
+    function closeCustomTargetModal() {
+        document.getElementById('custom-target-modal').classList.add('hidden');
+    }
+
+    function createCustomTarget() {
+        const name = document.getElementById('custom-name').value.trim();
+        const fullName = document.getElementById('custom-fullname').value.trim() || name;
+        const unit = document.getElementById('custom-unit').value;
+        const rangeMin = parseFloat(document.getElementById('custom-rmin').value) || 0.1;
+        const rangeMax = parseFloat(document.getElementById('custom-rmax').value) || 100;
+        const probe = document.getElementById('custom-probe').value;
+        const k = parseFloat(document.getElementById('custom-k').value) || 2.5;
+        const b = parseFloat(document.getElementById('custom-b').value) || 3.0;
+
+        if (!name) {
+            showToast('Please enter a short target name');
+            return;
+        }
+
+        const id = 'CUST_' + Date.now();
+        const isMB = probe === 'MB';
+        const palette = COLOR_PALETTES[state.selectedCustomColorIdx] || COLOR_PALETTES[0];
+
+        TARGETS[id] = {
+            id,
+            name,
+            fullName,
+            unit,
+            rangeMin,
+            rangeMax,
+            defaultSampleConc: 5.0,
+            defaultSampleIp: Number((k * Math.log10(5.0) + b).toFixed(2)),
+            swv: {
+                probe,
+                startV: isMB ? -0.50 : 0.10,
+                endV: isMB ? -0.10 : 0.40,
+                stepMv: 2,
+                ampMv: 25,
+                freqHz: 25,
+                quietS: 2,
+                peakE: isMB ? -0.260 : 0.254
+            },
+            calibration: {
+                mode: 'log-linear',
+                k,
+                b,
+                customExpr: `${k} * log10(C) + ${b}`,
+                r2: 0.9975,
+                stdPoints: [
+                    { c: rangeMin, ip: Number((k * Math.log10(rangeMin) + b).toFixed(2)), err: 0.12 },
+                    { c: Math.sqrt(rangeMin * rangeMax), ip: Number((k * Math.log10(Math.sqrt(rangeMin * rangeMax)) + b).toFixed(2)), err: 0.15 },
+                    { c: rangeMax, ip: Number((k * Math.log10(rangeMax) + b).toFixed(2)), err: 0.18 }
+                ]
+            },
+            theme: { ...palette }
+        };
+
+        document.getElementById('custom-name').value = '';
+        document.getElementById('custom-fullname').value = '';
+        renderTargetDropdowns();
+        selectTarget(id);
+        closeCustomTargetModal();
+        showToast(`Added target: ${name}`);
+    }
+
+    /**
+     * =========================================================================
+     * 10. App Bootstrap & Resize Listeners
+     * =========================================================================
+     */
+    window.onload = function () {
+        loadPersistedState();
+        applyLabTheme();
+        updateConnectionUI();
+        renderTargetDropdowns();
+
+        const dSel = document.getElementById('desktop-ratio-select');
+        const mSel = document.getElementById('modal-ratio-select');
+        if (dSel) dSel.value = state.exportRes.preset || '1080x2460';
+        if (mSel) mSel.value = state.exportRes.preset || '1080x2460';
+
+        selectTarget(state.activeTargetId, true);
+        syncCalibrateUI();
+        renderHistory();
+
+        document.addEventListener('fullscreenchange', updateFullscreenIcons);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenIcons);
+        window.addEventListener('resize', () => {
+            if (state.activeTab === 'detect') renderSwvChart();
+            if (state.activeTab === 'calibrate') renderCalChart();
+        });
+    };
+</script>
+</body>
+</html>
